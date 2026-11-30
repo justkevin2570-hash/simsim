@@ -123,9 +123,9 @@ a.sub-item:hover { transform: translateX(3px); background: var(--accent-soft); }
 
 /* ── 개발 앱: 이름 | 설명 + 기기 배지 | 버튼 ── */
 .app .sub-list { padding-left: 22px; }
-.app-item { display: grid; grid-template-columns: 11.5em 1fr auto; align-items: center; gap: 14px; }
-.app-name { display: flex; align-items: center; gap: 10px; }
-.app-icon { width: 36px; height: 36px; flex: none; border-radius: 9px; object-fit: cover; }
+.app-item { display: grid; grid-template-columns: 9.5em 1fr auto; align-items: center; gap: 14px; }
+.app-plat { display: flex; align-items: center; gap: 8px; }  /* 앱 아이콘 + 기기 배지 */
+.app-icon { width: 28px; height: 28px; flex: none; border-radius: 7px; object-fit: cover; }
 .app-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }  /* 설명 아래에 기기 배지 */
 .app-desc { color: var(--ink-soft); font-size: .9rem; }
 .badge {
