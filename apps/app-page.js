@@ -10,7 +10,6 @@
         label.textContent = 'PC 전용';
         a.replaceWith(label);
     });
-    document.querySelectorAll('.ver-note').forEach(function (n) { n.remove(); });
 })();
 
 // 화면 사진을 누르면 그 자리에서 크게 보기. 아무 곳이나 누르거나 Esc로 닫힘
