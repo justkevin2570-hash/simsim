@@ -41,21 +41,21 @@
         <section class="panel">
             <h2>화면 둘러보기</h2>
             <div class="shots">
-                <figure class="shot narrow">
-                    <a href="../images/apps/ssnnote/memo.webp" target="_blank" rel="noopener"><img src="../images/apps/ssnnote/memo.webp" alt="서서니 노트 첫 화면: 할 일 목록과 D-day 표시" width="880" height="780" loading="lazy"></a>
-                    <figcaption><b>간단한 메모</b>할 일마다 D-day가 보이고, 중요한 일은 별표로 표시해요.</figcaption>
+                <figure class="shot">
+                    <a href="../images/apps/ssnnote/memo-large.webp" class="zoom" aria-label="간단한 메모 화면 크게 보기"><img src="../images/apps/ssnnote/memo.webp" alt="서서니 노트 첫 화면: 할 일 목록과 D-day 표시" width="600" height="600" loading="lazy"></a>
+                    <figcaption>간단한 메모</figcaption>
                 </figure>
                 <figure class="shot">
-                    <a href="../images/apps/ssnnote/calendar.webp" target="_blank" rel="noopener"><img src="../images/apps/ssnnote/calendar.webp" alt="일정 관리 화면: 한 달 달력과 오늘 할 일" width="1200" height="840" loading="lazy"></a>
-                    <figcaption><b>일정 관리</b>한 달 업무를 달력으로 보고, 날짜를 누르면 그날 할 일이 보여요.</figcaption>
+                    <a href="../images/apps/ssnnote/calendar-large.webp" class="zoom" aria-label="일정 관리 화면 크게 보기"><img src="../images/apps/ssnnote/calendar.webp" alt="일정 관리 화면: 한 달 달력과 오늘 할 일" width="600" height="600" loading="lazy"></a>
+                    <figcaption>일정 관리</figcaption>
                 </figure>
                 <figure class="shot">
-                    <a href="../images/apps/ssnnote/document.webp" target="_blank" rel="noopener"><img src="../images/apps/ssnnote/document.webp" alt="공문 작성 화면: 제목, 관련 번호, 본문 입력과 복사 버튼" width="1200" height="864" loading="lazy"></a>
-                    <figcaption><b>공문 작성</b>제목, 관련 번호, 본문을 양식에 맞춰 쓰고 단축키로 바로 복사해요.</figcaption>
+                    <a href="../images/apps/ssnnote/document-large.webp" class="zoom" aria-label="공문 작성 화면 크게 보기"><img src="../images/apps/ssnnote/document.webp" alt="공문 작성 화면: 제목, 관련 번호, 본문 입력과 복사 버튼" width="600" height="600" loading="lazy"></a>
+                    <figcaption>공문 작성</figcaption>
                 </figure>
                 <figure class="shot">
-                    <a href="../images/apps/ssnnote/budget.webp" target="_blank" rel="noopener"><img src="../images/apps/ssnnote/budget.webp" alt="예산 관리 화면: 세부항목별 예산, 남은 돈, 쓴 비율" width="1200" height="751" loading="lazy"></a>
-                    <figcaption><b>예산 관리</b>세부항목별 예산과 남은 돈, 쓴 비율을 한눈에 확인해요.</figcaption>
+                    <a href="../images/apps/ssnnote/budget-large.webp" class="zoom" aria-label="예산 관리 화면 크게 보기"><img src="../images/apps/ssnnote/budget.webp" alt="예산 관리 화면: 세부항목별 예산, 남은 돈, 쓴 비율" width="600" height="600" loading="lazy"></a>
+                    <figcaption>예산 관리</figcaption>
                 </figure>
             </div>
         </section>
@@ -84,6 +84,11 @@
 
     <footer>since 2026</footer>
 
+    <dialog class="lightbox" aria-label="화면 크게 보기">
+        <button type="button" class="lightbox-close" aria-label="닫기">✕</button>
+        <img src="" alt="">
+    </dialog>
+
     <script>
         // 휴대폰·태블릿에서는 Windows 설치 파일을 받아도 쓸 수 없으니 누를 수 없는 "PC 전용" 표시로 바꿈
         (function () {
@@ -97,6 +102,32 @@
                 a.replaceWith(label);
             });
             document.querySelectorAll('.ver-note').forEach(function (n) { n.remove(); });
+        })();
+
+        // 화면 사진을 누르면 그 자리에서 크게 보기. 빈 곳·✕·Esc로 닫힘
+        (function () {
+            var box = document.querySelector('.lightbox');
+            if (!box || typeof box.showModal !== 'function') return; // 지원 안 하면 그냥 사진 링크로 열림
+            var big = box.querySelector('img');
+            var opener = null;
+            document.querySelectorAll('a.zoom').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    opener = a;
+                    var thumb = a.querySelector('img');
+                    big.src = a.href;
+                    big.alt = thumb.alt;
+                    document.documentElement.classList.add('no-scroll');
+                    box.showModal();
+                });
+            });
+            box.addEventListener('click', function (e) {
+                if (e.target !== big) box.close();   // 사진 바깥 빈 곳이나 ✕를 누르면 닫힘
+            });
+            box.addEventListener('close', function () {
+                document.documentElement.classList.remove('no-scroll');
+                if (opener) opener.focus();
+            });
         })();
     </script>
 </body>
