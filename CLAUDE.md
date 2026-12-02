@@ -12,7 +12,7 @@
 
 - `index.html`: 메인. 펼침 카드 메뉴
   - 수학: 수행평가(`Math/assessment.html`), 서·논술형 문항(`Math/essay.html`)
-  - 개발 앱: 서서니 노트(Windows, 다운로드, 이름을 누르면 `apps/ssnnote.html` 소개 페이지), Symmetry Rush(Android, 출시 예정, 이름을 누르면 `apps/symmetry-rush.html` 소개 페이지), 국보 찾아 삼만리(Android, 출시 예정, 이름을 누르면 `apps/gukbo.html` 소개 페이지), 바꿀랑(학교 시간표 관리 앱, Windows, 출시 예정. 사진과 자세한 정보를 받으면 소개 페이지 추가). 새 앱은 Symmetry Rush처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
+  - 개발 앱: 서서니 노트(Windows, 다운로드, 이름을 누르면 `apps/ssnnote.html` 소개 페이지), Symmetry Rush(Android, 출시 예정, 이름을 누르면 `apps/symmetry-rush.html` 소개 페이지), 국보 찾아 삼만리(Android, 출시 예정, 이름을 누르면 `apps/gukbo.html` 소개 페이지), 바꿀랑(학교 시간표 관리 앱, Windows, 출시 예정, 이름을 누르면 `apps/bakkulang.html` 소개 페이지). 새 앱은 Symmetry Rush처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
   - 동료교사 사이트: 펼치면 Foreducator 한 줄(이름, 한 줄 소개, 열기 버튼)이 보임
 - `style.css`: 모든 페이지가 같이 쓰는 공통 스타일
 - `Math/select.html`, `Math/고등학교 수학/…`: 수업 자료 페이지. 현재 메인 메뉴에서는 연결하지 않음
@@ -21,7 +21,9 @@
 - `apps/ssnnote.html`: 서서니 노트 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 자주 묻는 질문). 휴대폰에서는 받기 대신 "PC 전용". 화면 사진은 2개씩 2줄로 두고, 누르면 그 자리에서 크게 보임(아무 곳이나 누르거나 Esc로 닫힘). 사진은 `images/apps/ssnnote/`에 목록용 600px(`이름.webp`)과 크게 보기용 1600px(`이름-large.webp`) WebP 두 가지로 둠. 의견 보내기는 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결. 업데이트 소식은 자료가 생기면 추가
 - `apps/symmetry-rush.html`: Symmetry Rush 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/symmetry-rush/`
 - `apps/gukbo.html`: 국보 찾아 삼만리 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/gukbo/`
-- 세 앱 소개 페이지의 의견 보내기는 모두 같은 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결
+- `apps/bakkulang.html`: 바꿀랑 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 사용 설명서, 의견 보내기). 사진은 `images/apps/bakkulang/`
+- `apps/bakkulang/teacher.html`, `apps/bakkulang/admin.html`: 사용자가 준 바꿀랑 교사용·관리자용 설명서. 앱과 같은 자체 디자인을 그대로 두고, 맨 위 "← 바꿀랑 소개" 링크와 탭 아이콘만 추가함
+- 네 앱 소개 페이지의 의견 보내기는 모두 같은 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결
 - `apps/app-page.js`: 앱 소개 페이지 공통 동작 (휴대폰 "PC 전용" 바꾸기, 화면 사진 크게 보기). 새 앱 소개 페이지는 `apps/ssnnote.html`을 본떠 만들고 이 파일을 불러옴
 - `images/apps/`: 개발 앱 아이콘(서서니 노트, Symmetry Rush, 국보 찾아 삼만리, 128px PNG). 지금은 페이지에서 쓰지 않지만 나중에 쓸 수 있어 남겨둠. 지우지 않음
 
