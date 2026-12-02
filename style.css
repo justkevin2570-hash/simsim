@@ -247,6 +247,15 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 .features { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
 .features li { text-align: center; padding: 12px 8px; border-radius: 12px; background: var(--sage-soft); color: #597052; font-weight: 700; }
 
+/* 화면 둘러보기 */
+.shots { display: flex; flex-direction: column; gap: 22px; }
+.shot { margin: 0; }
+.shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.narrow a { width: 72%; margin: 0 auto; }
+.shot figcaption { margin-top: 10px; color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+.shot figcaption b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
+
 .faq details { border-top: 1px solid var(--line); }
 .faq details:first-of-type { border-top: 0; }
 .faq summary { list-style: none; cursor: pointer; padding: 14px 0; display: flex; justify-content: space-between; gap: 12px; }
@@ -257,10 +266,10 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
 /* 메인 개발 앱 목록: 앱 이름을 누르면 소개 페이지로 */
-.app-link { color: inherit; text-decoration: none; transition: color .2s; }
-.app-link::after { content: '›'; display: inline-block; margin-left: 6px; color: var(--ink-soft); transition: transform .2s, color .2s; }
-.app-link:hover { color: var(--sage-strong); }                                       /* 밑줄 대신 초록 글자 */
-.app-link:hover::after { transform: translateX(4px); color: var(--sage-strong); }    /* 화살표가 살짝 오른쪽으로 */
+.app-link { color: inherit; text-decoration: none; }
+.app-link::after { content: '›'; display: inline-block; margin-left: 6px; color: var(--ink-soft); transition: transform .2s; }
+.app-link:hover { font-weight: 700; }                                   /* 밑줄 대신 굵은 글자 (색은 그대로) */
+.app-link:hover::after { transform: translateX(4px); }                  /* 화살표가 살짝 오른쪽으로 */
 .app-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 footer { margin-top: 64px; color: var(--ink-soft); font-size: .85rem; letter-spacing: .5px; }
