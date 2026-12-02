@@ -271,8 +271,7 @@ html.no-scroll { overflow: hidden; }
 
 /* 의견 보내기 */
 .feedback { text-align: center; }
-.feedback .kinds { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 16px; }
-.feedback .kinds li { font-size: .8rem; color: var(--ink-soft); background: var(--bg); padding: 4px 12px; border-radius: 999px; }
+.feedback .btn { margin-top: 16px; }
 .feedback .hint { margin-top: 10px; color: var(--ink-soft); font-size: .85rem; }
 
 .faq details { border-top: 1px solid var(--line); }
