@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바꿀랑 관리자 설명서</title>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 바꿀랑 앱과 같은 색: 종이 바탕, 검은 머리띠, 주황 신호색. 칸 색(초록·노랑·분홍)은 앱과 같은 뜻.
+   배치: 검은 머리띠 → 붙박이 목차 → 번호 붙은 구역마다 카드·그림 */
+:root{
+  color-scheme:light;
+  --paper:#f5f5f1;--card:#ffffff;--ink:#111111;--muted:#55554f;--line:#dcdcd5;
+  --signal:#ff6a3d;--signal-soft:#fff1ea;
+  --green:#bbf7d0;--yellow:#fef08a;--pink:#ffc9d6;--blush:#fdeceb;--navy:#dbe4ff;--teal:#b5ebe4;--grey:#e9e9e4;--sky:#d6ecfb;
+  --cell-ink:#111111;
+  --display:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --body:"Malgun Gothic","IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --paper:#161614;--card:#20201d;--ink:#eeeee8;--muted:#a9a9a1;--line:#3a3a35;
+  --signal:#ff7a52;--signal-soft:#3a2118;
+  --green:#1f5a39;--yellow:#5f5113;--pink:#6a2a3c;--blush:#3b2422;--navy:#2a3663;--teal:#16504a;--grey:#2c2c28;--sky:#1d4560;
+  --cell-ink:#f3f3ee;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#161614;--card:#20201d;--ink:#eeeee8;--muted:#a9a9a1;--line:#3a3a35;
+  --signal:#ff7a52;--signal-soft:#3a2118;
+  --green:#1f5a39;--yellow:#5f5113;--pink:#6a2a3c;--blush:#3b2422;--navy:#2a3663;--teal:#16504a;--grey:#2c2c28;--sky:#1d4560;
+  --cell-ink:#f3f3ee;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:#111;color:#fff;border-bottom:4px solid var(--signal)}
+header .wrap{padding-block:34px 30px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px}
+header .who{font:700 13px var(--display);letter-spacing:.08em;color:#111;background:var(--signal);padding:3px 10px;border-radius:4px}
+h1{font:700 clamp(30px,5vw,44px)/1.1 var(--display);letter-spacing:-.02em;margin:0;flex:1 1 100%;text-wrap:balance}
+header p{margin:0;color:#bdbdb6;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding-block:8px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 11px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+main{display:flex;flex-direction:column;gap:44px;padding-block:36px 64px}
+section{display:flex;flex-direction:column;gap:14px}
+h2{font:700 clamp(22px,3vw,28px)/1.2 var(--display);letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:12px}
+h2 .n{font:700 14px var(--display);font-variant-numeric:tabular-nums;background:var(--ink);color:var(--paper);width:34px;height:34px;display:grid;place-items:center;border-radius:6px;flex:none}
+h3{font:700 16px var(--display);margin:0}
+p{margin:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card .legend{padding-left:0;display:grid}
+.card ul:not(.legend),.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+/* 차례 */
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:f}
+.flow li{counter-increment:f;position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 54px}
+.flow li::before{content:counter(f);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--signal);color:#111;font:700 15px var(--display);display:grid;place-items:center}
+.flow b{display:block;font:700 16px var(--display)}
+.flow li>span{display:block;color:var(--muted);font-size:14.5px}
+.flow .k{color:var(--paper)}
+/* 누르는 것 */
+.k{display:inline-block;background:var(--ink);color:var(--paper);font-weight:500;font-size:.9em;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.path{font-weight:700;white-space:nowrap}
+/* 상태 */
+.pill{display:inline-block;border-radius:999px;padding:2px 11px;font-size:13.5px;font-weight:700;color:var(--cell-ink);white-space:nowrap}
+.states{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.states i{font-style:normal;color:var(--muted)}
+/* 칸 색 */
+.sw{display:inline-block;width:38px;height:26px;border-radius:5px;border:1px solid var(--line);flex:none}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.legend li{display:flex;align-items:center;gap:10px}
+.c-green{background:var(--green)}.c-yellow{background:var(--yellow)}.c-pink{background:var(--pink)}.c-blush{background:var(--blush)}
+.c-navy{background:var(--navy)}.c-teal{background:var(--teal)}.c-grey{background:var(--grey)}.c-sky{background:var(--sky)}.c-sig{background:var(--signal-soft)}
+/* 작은 시간표 */
+.ttbox{overflow-x:auto}
+table{border-collapse:separate;border-spacing:4px;width:100%;min-width:420px;font-size:13.5px}
+.tt th{font-weight:500;color:var(--muted);padding:2px}
+.tt td{height:42px;text-align:center;border-radius:5px;background:var(--card);border:1px solid var(--line);color:var(--cell-ink);padding:2px 4px;line-height:1.25}
+.tt td.c-navy{outline:2px solid var(--ink)}
+.tt td.c-grey{color:var(--muted)}
+.tt td.none{background:transparent;border-style:dashed}
+/* 표 */
+.list{border-spacing:0;min-width:0;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.list th,.list td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.list tr:first-child th,.list tr:first-child td{border-top:0}
+.list th{white-space:nowrap;font-weight:700;width:1%}
+.stop{border-left:4px solid var(--signal);background:var(--signal-soft);border-radius:0 8px 8px 0;padding:12px 16px}
+.stop ul{margin:0;padding-left:20px}
+/* 사이트로 돌아가는 링크 */
+.back-site{flex:1 1 100%;color:#bdbdb6;font-size:14px;text-decoration:none;margin-bottom:6px}
+.back-site:hover,.back-site:focus-visible{color:#fff}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padding-block:18px}
+@media print{nav,.back-site{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid}main{gap:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back-site" href="../bakkulang.html">← 바꿀랑 소개</a>
+  <span class="who">관리자용</span>
+  <h1>바꿀랑 사용 설명서</h1>
+  <p>신청 처리 · 수업 교체 · 복무 · 학사 일정 · 기록 · 관리</p>
+</div></header>
+<nav aria-label="목차"><div class="wrap">
+  <a href="#menu">메뉴</a><a href="#req">신청 처리</a><a href="#swap">바로 바꾸기</a><a href="#absence">복무 · 대강</a><a href="#events">학사 일정</a><a href="#records">기록</a><a href="#settings">관리</a><a href="#change">시간표 변경</a><a href="#accounts">계정</a><a href="#etc">학생용 보기 · 백업</a>
+</div></nav>
+<main class="wrap">
+
+<section id="menu">
+  <h2><span class="n">01</span>메뉴</h2>
+  <div class="grid">
+    <div class="card"><h3>오늘</h3><p>신청 · 대강이 필요한 수업 · 확인할 것</p></div>
+    <div class="card"><h3>시간표</h3><p><span class="k">보기</span> 전체 시간표 · 인쇄<br><span class="k">바꾸기</span> 교체 화면</p></div>
+    <div class="card"><h3>기록</h3><p>바뀐 기록 · 결재용 표 · 대강 횟수</p></div>
+    <div class="card"><h3>관리</h3><p>복무 · 학사 일정 · 시간표 · 계정 · 학교 설정</p></div>
+  </div>
+  <p class="stop">관리자 아이디는 관리 전용입니다. 본인 수업은 교사용 아이디로 신청합니다.</p>
+</section>
+
+<section id="req">
+  <h2><span class="n">02</span>신청 처리</h2>
+  <ol class="flow">
+    <li><b>신청 확인</b><span><span class="path">오늘</span> 화면</span></li>
+    <li><b><span class="k">승인</span> 또는 <span class="k">돌려보내기</span></b><span>남길 말은 신청한 선생님께 갑니다</span></li>
+    <li><b><span class="k">지금 반영하고 알리기</span></b><span>시간표 반영 + 관련 선생님께 소식</span></li>
+  </ol>
+  <div class="card">
+    <div class="states">
+      <span class="pill c-sig">기다리는 중</span><i>→</i>
+      <span class="pill c-sky">승인됨 · 아직 반영 전</span><i>→</i>
+      <span class="pill c-green">반영됨</span>
+      <i>또는</i><span class="pill c-grey">안 됨</span>
+    </div>
+  </div>
+  <table class="list">
+    <tr><th>한 번에 끝내기</th><td><span class="path">관리 › 학교 설정</span>에서 <span class="k">승인하면 바로 반영</span>을 켭니다.</td></tr>
+    <tr><th>주의 표시</th><td>하루 수업 수 · 연속 수업이 기준을 넘는 신청입니다. 승인은 됩니다.</td></tr>
+    <tr><th>승인 취소</th><td>반영 전이면 승인만 취소, 반영 후면 시간표를 되돌립니다.</td></tr>
+  </table>
+</section>
+
+<section id="swap">
+  <h2><span class="n">03</span>바로 바꾸기</h2>
+  <p><span class="path">시간표 › 바꾸기</span></p>
+  <ol class="flow">
+    <li><b>바꿀 수업 누르기</b></li>
+    <li><b>옮길 칸 누르기</b><span>초록 또는 노랑 칸</span></li>
+    <li><b>복무 고르고 <span class="k">확정</span></b><span>바로 반영되고 소식이 갑니다</span></li>
+  </ol>
+  <div class="card">
+    <ul class="legend">
+      <li><span class="sw c-navy"></span>고른 수업</li>
+      <li><span class="sw c-green"></span>1:1 맞바꾸기</li>
+      <li><span class="sw c-yellow"></span>3명 이상 함께 바꾸기</li>
+      <li><span class="sw c-grey"></span>안 되는 칸</li>
+    </ul>
+  </div>
+  <h3>칸 오른쪽 클릭</h3>
+  <table class="list">
+    <tr><th>과목/교사 수정</th><td>대강 · 자습 넣기. 교과가 같으면 대강, 다르면 자습.</td></tr>
+    <tr><th>수업 편집</th><td>이 날만 과목 · 선생님 · 특별실 · 날짜 · 교시 바꾸기</td></tr>
+    <tr><th>이 칸 삭제</th><td>이 날 이 교시의 수업 · 행사 지우기</td></tr>
+    <tr><th>이 시간 교체 불가로</th><td>매주 그 요일 · 교시를 교체 불가 시간으로</td></tr>
+  </table>
+  <p class="stop"><span class="k">관련 선생님께 알리기</span>를 끄면 소식 없이 기록만 남습니다.</p>
+</section>
+
+<section id="absence">
+  <h2><span class="n">04</span>복무 · 대강</h2>
+  <ol class="flow">
+    <li><b>복무 적기</b><span><span class="path">오늘</span> › <span class="k">복무 적기</span></span></li>
+    <li><b>대강이 필요한 수업 확인</b><span><span class="path">오늘</span> 화면 목록</span></li>
+    <li><b><span class="k">대강 넣기</span></b><span>과목과 선생님을 고릅니다</span></li>
+  </ol>
+  <div class="card">
+    <ul class="legend">
+      <li><span class="sw c-pink"></span>대강이 필요한 수업</li>
+      <li><span class="sw c-blush"></span>수업이 옮겨 간 원래 자리</li>
+    </ul>
+  </div>
+</section>
+
+<section id="events">
+  <h2><span class="n">05</span>학사 일정</h2>
+  <p><span class="path">관리 › 학사 일정</span></p>
+  <table class="list">
+    <tr><th>행사 등록</th><td>행사명 · 기간 · 교시 · 대상을 적습니다. 시간표에 <span class="pill c-teal">청록 띠</span>로 나옵니다.</td></tr>
+    <tr><th>수업 하지 않음</th><td>공휴일 · 재량휴업일 · 시험. 그 시간 수업이 칸에서 빠집니다.</td></tr>
+    <tr><th>교체 불가 시간으로</th><td>시험 기간 등. 그 시간 수업을 바꾸면 경고가 나옵니다.</td></tr>
+    <tr><th>요일 바꾸기</th><td>그날을 다른 요일 시간표로 운영합니다.</td></tr>
+    <tr><th>방학</th><td>학기 밖 날짜는 자동으로 표시됩니다.</td></tr>
+  </table>
+</section>
+
+<section id="records">
+  <h2><span class="n">06</span>기록</h2>
+  <div class="grid">
+    <div class="card"><h3>바뀐 기록</h3><p>반영된 교체를 찾고 <span class="k">취소</span>로 되돌립니다.</p></div>
+    <div class="card"><h3>결재용 표</h3><p>인쇄하거나 엑셀로 받습니다.</p></div>
+    <div class="card"><h3>대강 · 자습 횟수</h3><p>선생님별로 봅니다.</p></div>
+  </div>
+</section>
+
+<section id="settings">
+  <h2><span class="n">07</span>관리</h2>
+  <div class="grid">
+    <div class="card"><h3>수시로</h3><ul><li>복무</li><li>학사 일정</li><li>교체 불가 시간</li></ul></div>
+    <div class="card"><h3>학기마다</h3><ul><li>시간표 양식 가져오기</li><li>기본 시간표 편집</li><li>학기 날짜</li></ul></div>
+    <div class="card"><h3>처음 한 번</h3><ul><li>교사 · 계정</li><li>학급 · 과목 · 특별실</li><li>학교 설정</li></ul></div>
+  </div>
+  <h3>처음 준비 순서</h3>
+  <ol class="flow">
+    <li><b>학교 설정</b><span>학교 이름 · 학기 날짜 · 교시 수 · 교시 시간</span></li>
+    <li><b>시간표 양식 가져오기</b><span>양식 내려받기 → 채우기 → 올리기</span></li>
+    <li><b>교사 · 계정</b><span>교과 적기 → <span class="k">계정 한꺼번에 만들기</span></span></li>
+    <li><b>학사 일정</b><span>공휴일 · 시험 등록</span></li>
+  </ol>
+</section>
+
+<section id="change">
+  <h2><span class="n">08</span>학기 중 시간표 변경</h2>
+  <div class="grid two">
+    <div class="card"><h3>많이 바뀔 때</h3><p><span class="path">시간표 양식 가져오기</span>에서 <span class="k">○월 ○일부터 바꾸기</span></p></div>
+    <div class="card"><h3>한두 칸 바뀔 때</h3><p><span class="path">기본 시간표 편집</span>에서 <span class="k">언제부터 바꿀지</span> 날짜를 고르고 수정</p></div>
+  </div>
+  <p class="stop">그 전 시간표와 교체 기록은 그대로 남습니다.</p>
+</section>
+
+<section id="accounts">
+  <h2><span class="n">09</span>선생님 계정</h2>
+  <p><span class="path">관리 › 교사 · 계정</span></p>
+  <table class="list">
+    <tr><th>계정 만들기</th><td><span class="k">계정 한꺼번에 만들기</span>로 아이디 · 임시 비밀번호를 만듭니다.</td></tr>
+    <tr><th>잠긴 계정</th><td><span class="k">잠금 풀기</span></td></tr>
+    <tr><th>비밀번호 잊음</th><td>비밀번호를 다시 정해 줍니다.</td></tr>
+    <tr><th>휴직 · 퇴직</th><td><span class="k">수업 넘기기</span>로 수업을 넘긴 뒤 재직 체크를 끕니다.</td></tr>
+    <tr><th>여러 줄 수정</th><td><span class="k">고친 줄 모두 저장</span></td></tr>
+  </table>
+</section>
+
+<section id="etc">
+  <h2><span class="n">10</span>학생용 보기 · 백업</h2>
+  <div class="grid two">
+    <div class="card"><h3>학생용 보기</h3><ul><li><span class="path">관리 › 학교 설정</span>에서 켭니다.</li><li>로그인 없이 보는 주소와 QR 코드가 생깁니다.</li><li>선생님 이름을 가릴 수 있습니다.</li></ul></div>
+    <div class="card"><h3>백업 · 업데이트</h3><ul><li>9시~17시 매시 정각에 자동 백업됩니다.</li><li>마지막 백업 시각은 <span class="path">오늘</span> 화면 아래에 나옵니다.</li><li>업데이트는 바탕화면 <span class="k">바꿀랑 업데이트</span></li></ul></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">바꿀랑 · 관리자용 설명서</div></footer>
+</body>
+</html>
