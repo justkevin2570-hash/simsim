@@ -19,8 +19,9 @@
 - `work.html`: 예전 업무 자동화 페이지. 메뉴에서 빠졌지만 파일은 남겨둠
 - `teachers.html`: 예전 동료교사 사이트 페이지. 메인 펼침 메뉴로 옮기면서 링크는 끊었지만 파일은 남겨둠
 - `apps/ssnnote.html`: 서서니 노트 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 자주 묻는 질문). 휴대폰에서는 받기 대신 "PC 전용". 화면 사진은 2개씩 2줄로 두고, 누르면 그 자리에서 크게 보임(아무 곳이나 누르거나 Esc로 닫힘). 사진은 `images/apps/ssnnote/`에 목록용 600px(`이름.webp`)과 크게 보기용 1600px(`이름-large.webp`) WebP 두 가지로 둠. 의견 보내기는 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결. 업데이트 소식은 자료가 생기면 추가
-- `apps/symmetry-rush.html`: Symmetry Rush 소개 페이지 (소개, 주요 기능, 화면 둘러보기). 사진은 `images/apps/symmetry-rush/`
-- `apps/gukbo.html`: 국보 찾아 삼만리 소개 페이지 (소개, 주요 기능, 화면 둘러보기). 사진은 `images/apps/gukbo/`
+- `apps/symmetry-rush.html`: Symmetry Rush 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/symmetry-rush/`
+- `apps/gukbo.html`: 국보 찾아 삼만리 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/gukbo/`
+- 세 앱 소개 페이지의 의견 보내기는 모두 같은 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결
 - `apps/app-page.js`: 앱 소개 페이지 공통 동작 (휴대폰 "PC 전용" 바꾸기, 화면 사진 크게 보기). 새 앱 소개 페이지는 `apps/ssnnote.html`을 본떠 만들고 이 파일을 불러옴
 - `images/apps/`: 개발 앱 아이콘(서서니 노트, Symmetry Rush, 국보 찾아 삼만리, 128px PNG). 지금은 페이지에서 쓰지 않지만 나중에 쓸 수 있어 남겨둠. 지우지 않음
 
