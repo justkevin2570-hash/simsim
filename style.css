@@ -232,8 +232,6 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 
 /* ── 앱 소개 페이지 (apps/*.html) ── */
 .app-hero { text-align: center; margin-bottom: 40px; }
-.app-hero img { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow); }
-.app-hero h1 { margin-top: 18px; }
 .app-hero .sub { margin-top: 8px; color: var(--ink-soft); }
 .app-hero .meta { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .app-hero .actions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 20px; }
@@ -247,14 +245,29 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 .features { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
 .features li { text-align: center; padding: 12px 8px; border-radius: 12px; background: var(--sage-soft); color: #597052; font-weight: 700; }
 
-/* 화면 둘러보기 */
-.shots { display: flex; flex-direction: column; gap: 22px; }
+/* 화면 둘러보기: 2개씩 2줄, 누르면 그 자리에서 크게 */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .shot { margin: 0; }
-.shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+.shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); cursor: zoom-in; transition: box-shadow .2s, transform .2s; }
+.shot a:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.shot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .shot img { display: block; width: 100%; height: auto; }
-.shot.narrow a { width: 72%; margin: 0 auto; }
-.shot figcaption { margin-top: 10px; color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
-.shot figcaption b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
+.shot figcaption { margin-top: 8px; text-align: center; font-size: .92rem; color: var(--ink); }
+
+.lightbox {
+  border: 0; padding: 24px; margin: 0; background: transparent;
+  width: 100vw; height: 100vh; max-width: none; max-height: none;
+  display: none; place-items: center; cursor: zoom-out;
+}
+.lightbox[open] { display: grid; }
+.lightbox::backdrop { background: rgba(40, 30, 24, .82); }
+.lightbox img { max-width: min(92vw, 900px); max-height: 86vh; width: auto; height: auto; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.35); cursor: default; }
+.lightbox-close {
+  position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer;
+}
+.lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.no-scroll { overflow: hidden; }
 
 /* 의견 보내기 */
 .feedback { text-align: center; }
