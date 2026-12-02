@@ -232,8 +232,6 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 
 /* ── 앱 소개 페이지 (apps/*.html) ── */
 .app-hero { text-align: center; margin-bottom: 40px; }
-.app-hero img { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow); }
-.app-hero h1 { margin-top: 18px; }
 .app-hero .sub { margin-top: 8px; color: var(--ink-soft); }
 .app-hero .meta { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .app-hero .actions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 20px; }
