@@ -59,7 +59,7 @@
 
 ## 링크
 
-- 바꿀랑(베타 버전) 다운로드: `https://github.com/justkevin2570-hash/timetable-app/archive/refs/heads/master.zip`
+- 바꿀랑(베타 버전) 다운로드: `https://github.com/justkevin2570-hash/baggulrang/archive/refs/heads/master.zip`
   - 사용자 요청으로 저장소 master 브랜치 소스 zip을 그대로 연결함. 저장소가 공개여야 받을 수 있음. 정식 설치 파일이 생기면 Releases 주소로 바꾸기
 
 - 서서니 노트 다운로드: `https://github.com/justkevin2570-hash/SSNnote/releases/latest/download/SSNnote_Setup.exe`
