@@ -261,7 +261,7 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 }
 .lightbox[open] { display: grid; }
 .lightbox::backdrop { background: rgba(40, 30, 24, .82); }
-.lightbox img { max-width: min(92vw, 900px); max-height: 86vh; width: auto; height: auto; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.35); cursor: default; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 86vh; width: auto; height: auto; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
 .lightbox-close {
   position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
   border: 0; background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer;
