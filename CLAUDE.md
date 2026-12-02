@@ -12,7 +12,7 @@
 
 - `index.html`: 메인. 펼침 카드 메뉴
   - 수학: 수행평가(`Math/assessment.html`), 서·논술형 문항(`Math/essay.html`)
-  - 개발 앱: 서서니 노트(Windows, 다운로드, 이름을 누르면 `apps/ssnnote.html` 소개 페이지), Symmetry Rush(Android, 출시 예정, 이름을 누르면 `apps/symmetry-rush.html` 소개 페이지), 국보 찾아 삼만리(Android, 출시 예정, 이름을 누르면 `apps/gukbo.html` 소개 페이지), 바꿀랑(학교 시간표 관리 앱, Windows, 출시 예정, 이름을 누르면 `apps/bakkulang.html` 소개 페이지). 새 앱은 Symmetry Rush처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
+  - 개발 앱: 서서니 노트(Windows, 다운로드, 이름을 누르면 `apps/ssnnote.html` 소개 페이지), Symmetry Rush(Android, 출시 예정, 이름을 누르면 `apps/symmetry-rush.html` 소개 페이지), 국보 찾아 삼만리(Android, 출시 예정, 이름을 누르면 `apps/gukbo.html` 소개 페이지), 바꿀랑(베타 버전)(학교 시간표 관리 앱, Windows, 다운로드, 이름을 누르면 `apps/bakkulang.html` 소개 페이지). 새 앱은 Symmetry Rush처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
   - 동료교사 사이트: 펼치면 Foreducator 한 줄(이름, 한 줄 소개, 열기 버튼)이 보임
 - `style.css`: 모든 페이지가 같이 쓰는 공통 스타일
 - `Math/select.html`, `Math/고등학교 수학/…`: 수업 자료 페이지. 현재 메인 메뉴에서는 연결하지 않음
@@ -58,6 +58,9 @@
   - 사이트 구조나 메뉴 구성을 크게 바꿀 때
 
 ## 링크
+
+- 바꿀랑(베타 버전) 다운로드: `https://github.com/justkevin2570-hash/timetable-app/archive/refs/heads/master.zip`
+  - 사용자 요청으로 저장소 master 브랜치 소스 zip을 그대로 연결함. 저장소가 공개여야 받을 수 있음. 정식 설치 파일이 생기면 Releases 주소로 바꾸기
 
 - 서서니 노트 다운로드: `https://github.com/justkevin2570-hash/SSNnote/releases/latest/download/SSNnote_Setup.exe`
   - 항상 최신 릴리스를 받습니다. 새 릴리스에도 설치 파일 이름이 `SSNnote_Setup.exe`여야 합니다.
