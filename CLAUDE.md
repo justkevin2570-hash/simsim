@@ -12,13 +12,14 @@
 
 - `index.html`: 메인. 펼침 카드 메뉴
   - 수학: 수행평가(`Math/assessment.html`), 서·논술형 문항(`Math/essay.html`)
-  - 개발 앱: 서서니 노트(Windows, 다운로드), Symmetry Rush(Android, 출시 예정), 국보 찾아 삼만리(Android, 출시 예정). 새 앱은 Symmetry Rush처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
+  - 개발 앱: 서서니 노트(Windows, 다운로드, 이름을 누르면 `apps/ssnnote.html` 소개 페이지), Symmetry Rush(Android, 출시 예정), 국보 찾아 삼만리(Android, 출시 예정). 새 앱은 Symmetry Rush처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
   - 동료교사 사이트: 펼치면 Foreducator 한 줄(이름, 한 줄 소개, 열기 버튼)이 보임
 - `style.css`: 모든 페이지가 같이 쓰는 공통 스타일
 - `Math/select.html`, `Math/고등학교 수학/…`: 수업 자료 페이지. 현재 메인 메뉴에서는 연결하지 않음
 - `work.html`: 예전 업무 자동화 페이지. 메뉴에서 빠졌지만 파일은 남겨둠
 - `teachers.html`: 예전 동료교사 사이트 페이지. 메인 펼침 메뉴로 옮기면서 링크는 끊었지만 파일은 남겨둠
-- `images/apps/`: 개발 앱 아이콘(서서니 노트, Symmetry Rush, 국보 찾아 삼만리, 128px PNG). 지금은 페이지에서 쓰지 않지만 나중에 쓸 수 있어 남겨둠. 지우지 않음
+- `apps/ssnnote.html`: 서서니 노트 소개 페이지 (소개, 주요 기능, 자주 묻는 질문). 휴대폰에서는 받기 대신 "PC 전용". 화면 사진·업데이트 소식·의견 보내기(구글 설문지)는 자료가 생기면 추가
+- `images/apps/`: 개발 앱 아이콘(서서니 노트, Symmetry Rush, 국보 찾아 삼만리, 128px PNG). 서서니 노트 아이콘은 소개 페이지에서 사용. 나머지도 나중에 쓸 수 있어 남겨둠. 지우지 않음
 
 ## 디자인 원칙
 

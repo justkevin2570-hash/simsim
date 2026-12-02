@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서서니 노트 | 수학 교사는 심심했다</title>
+    <meta name="description" content="공무원을 위한 PC용 노트 앱. 간단한 메모, 일정 관리, 공문 작성, 예산 관리.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+    <a class="back" href="../index.html">← 처음으로</a>
+
+    <header class="app-hero">
+        <img src="../images/apps/ssnnote.png" alt="" width="88" height="88">
+        <h1>서서니 노트</h1>
+        <p class="sub">공무원을 위한 PC용 노트 앱</p>
+        <div class="meta"><span class="badge windows">Windows</span></div>
+        <div class="actions">
+            <a class="get get-dl" href="https://github.com/justkevin2570-hash/SSNnote/releases/latest/download/SSNnote_Setup.exe" aria-label="서서니 노트 Windows 설치 파일 받기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>받기
+            </a>
+            <span class="ver-note">항상 최신 버전</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>이런 앱이에요</h2>
+            <p>서서니 노트는 공무원을 위한 PC용 노트 앱이에요. 떠오르는 메모와 일정을 한곳에서 관리하고, 공문 작성과 예산 관리까지 할 수 있어요.</p>
+            <ul class="features">
+                <li>간단한 메모</li>
+                <li>일정 관리</li>
+                <li>공문 작성</li>
+                <li>예산 관리</li>
+            </ul>
+        </section>
+
+        <section class="panel faq">
+            <h2>자주 묻는 질문</h2>
+            <details>
+                <summary>설치할 때 "Windows의 PC 보호" 창이 떠요</summary>
+                <p>"추가 정보"를 누른 뒤 "실행"을 누르면 설치돼요. 개인이 만든 앱이라 처음 설치할 때 이런 안내가 나올 수 있어요.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer>since 2026</footer>
+
+    <script>
+        // 휴대폰·태블릿에서는 Windows 설치 파일을 받아도 쓸 수 없으니 누를 수 없는 "PC 전용" 표시로 바꿈
+        (function () {
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // 아이패드
+            if (!isMobile) return;
+            document.querySelectorAll('.get-dl').forEach(function (a) {
+                var label = document.createElement('span');
+                label.className = 'get get-dl is-static';
+                label.textContent = 'PC 전용';
+                a.replaceWith(label);
+            });
+            document.querySelectorAll('.ver-note').forEach(function (n) { n.remove(); });
+        })();
+    </script>
+</body>
+</html>
