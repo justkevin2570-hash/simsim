@@ -18,6 +18,8 @@
   --sage-strong: #677b5f;   /* 흰 글씨 버튼용 세이지 (대비 4.5:1) */
   --sage-soft: #e6ece1;
   --neutral-soft: #efe8df;
+  --mustard: #9a7426;       /* 머스터드 (동료교사 사이트 아이콘, 바탕 대비 3:1 이상) */
+  --mustard-soft: #f3e6c8;
   --shadow: 0 6px 24px rgba(120, 90, 60, .08);
   --serif: 'Gowun Batang', 'AppleMyungjo', serif;
   --sans: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -97,9 +99,9 @@ main { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap
   font-family: var(--serif);
 }
 .icon svg { width: 24px; height: 24px; }
-.math .icon { background: var(--accent-soft); color: var(--accent); }
-.app  .icon { background: var(--sage-soft);   color: var(--sage); }
-.etc  .icon { background: var(--neutral-soft); color: var(--ink-soft); }
+.math .icon { background: var(--accent-soft);  color: var(--accent-strong); }
+.app  .icon { background: var(--sage-soft);    color: var(--sage-strong); }
+.etc  .icon { background: var(--mustard-soft); color: var(--mustard); }
 .title { display: block; font-size: 1.15rem; font-weight: 700; }
 .desc  { display: block; font-size: .88rem; color: var(--ink-soft); margin-top: 2px; }
 .chev  { margin-left: auto; color: var(--ink-soft); transition: transform .25s; font-size: 1.2rem; }
