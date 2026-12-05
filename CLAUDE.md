@@ -22,7 +22,7 @@
 - `apps/symmetry-rush.html`: Symmetry Rush 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/symmetry-rush/`
 - `apps/gukbo.html`: 국보 찾아 삼만리 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/gukbo/`
 - `apps/bakkulang.html`: 바꿀랑 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 사용 설명서, 의견 보내기). 사진은 `images/apps/bakkulang/`
-- `apps/bakkulang/teacher.html`, `apps/bakkulang/admin.html`: 사용자가 준 바꿀랑 교사용·관리자용 설명서. 앱과 같은 자체 디자인을 그대로 두고, 맨 위 "← 바꿀랑 소개" 링크와 탭 아이콘만 추가함
+- `apps/bakkulang/teacher.html`, `apps/bakkulang/admin.html`: 사용자가 준 바꿀랑 교사용 수첩·관리자용 설치 수첩. 정거장 7개를 따라 하며 "끝냈어요"를 누르면 그 브라우저에 진행이 저장되고(localStorage), 교체 화면 움직이는 예시가 있음. 앱과 같은 자체 디자인을 그대로 두고, 맨 위 "← 바꿀랑 소개" 링크(`.back`)와 탭 아이콘만 있으면 됨(사용자가 새 파일을 주면 이 둘이 빠졌는지 확인)
 - 네 앱 소개 페이지의 의견 보내기는 모두 같은 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결
 - `apps/app-page.js`: 앱 소개 페이지 공통 동작 (휴대폰 "PC 전용" 바꾸기, 화면 사진 크게 보기). 새 앱 소개 페이지는 `apps/ssnnote.html`을 본떠 만들고 이 파일을 불러옴
 - `images/apps/`: 개발 앱 아이콘(서서니 노트, Symmetry Rush, 국보 찾아 삼만리, 128px PNG). 지금은 페이지에서 쓰지 않지만 나중에 쓸 수 있어 남겨둠. 지우지 않음
