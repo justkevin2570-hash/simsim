@@ -108,9 +108,25 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
   <p>신청 처리 · 수업 교체 · 복무 · 학사 일정 · 기록 · 관리</p>
 </div></header>
 <nav aria-label="목차"><div class="wrap">
-  <a href="#menu">메뉴</a><a href="#req">신청 처리</a><a href="#swap">바로 바꾸기</a><a href="#absence">복무 · 대강</a><a href="#events">학사 일정</a><a href="#records">기록</a><a href="#settings">관리</a><a href="#change">시간표 변경</a><a href="#accounts">계정</a><a href="#etc">학생용 보기 · 백업</a>
+  <a href="#install">설치</a><a href="#menu">메뉴</a><a href="#req">신청 처리</a><a href="#swap">바로 바꾸기</a><a href="#absence">복무 · 대강</a><a href="#events">학사 일정</a><a href="#records">기록</a><a href="#settings">관리</a><a href="#change">시간표 변경</a><a href="#accounts">계정</a><a href="#etc">학교 밖 보기 · 백업</a><a href="#alerts">오늘 화면 알림</a>
 </div></nav>
 <main class="wrap">
+
+<section id="install">
+  <h2><span class="n">00</span>설치 (교무실 PC 한 대)</h2>
+  <ol class="flow">
+    <li><b>ZIP 받기</b><span>소개 페이지의 <span class="k">받기</span></span></li>
+    <li><b>압축 풀기</b><span>교무실 PC 아무 곳에나</span></li>
+    <li><b>설치.cmd 더블클릭</b><span>'예' → 관리자 아이디 · 비밀번호만 직접 입력</span></li>
+    <li><b>주소 알리기</b><span><span class="path">설치 결과.txt</span>의 <span class="k">http://교내IP:3000</span></span></li>
+  </ol>
+  <table class="list">
+    <tr><th>바탕화면</th><td><span class="k">바꿀랑 (관리자)</span> <span class="k">바꿀랑 (교사)</span> <span class="k">바꿀랑 업데이트</span></td></tr>
+    <tr><th>켜기 · 끄기</th><td>PC를 켜면 로그인하지 않아도 저절로 켜집니다. 교무실 PC는 꺼 두지 않습니다.</td></tr>
+    <tr><th>중간에 멈춤</th><td>화면 안내를 따른 뒤 <span class="k">설치.cmd</span>를 다시 실행합니다(된 단계는 건너뜀).</td></tr>
+    <tr><th>IP가 바뀜</th><td><span class="k">바꿀랑 업데이트</span>를 한 번 누르면 교사 바로가기 주소가 맞춰집니다.</td></tr>
+  </table>
+</section>
 
 <section id="menu">
   <h2><span class="n">01</span>메뉴</h2>
@@ -121,6 +137,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
     <div class="card"><h3>관리</h3><p>복무 · 학사 일정 · 시간표 · 계정 · 학교 설정</p></div>
   </div>
   <p class="stop">관리자 아이디는 관리 전용입니다. 본인 수업은 교사용 아이디로 신청합니다.</p>
+  <p class="stop">휴대폰에서는 보기만 됩니다. 승인 · 반영 · 교체 · 복무 적기는 PC에서 합니다.</p>
 </section>
 
 <section id="req">
@@ -195,6 +212,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
     <tr><th>교체 불가 시간으로</th><td>시험 기간 등. 그 시간 수업을 바꾸면 경고가 나옵니다.</td></tr>
     <tr><th>요일 바꾸기</th><td>그날을 다른 요일 시간표로 운영합니다.</td></tr>
     <tr><th>방학</th><td>학기 밖 날짜는 자동으로 표시됩니다.</td></tr>
+    <tr><th>걸린 신청</th><td>수업 하지 않음 시간에 걸린 신청은 무효가 되고, 수업이 걸린 선생님께 알림이 갑니다. 수업이 100개 넘게 걸리면 한 번 더 묻습니다.</td></tr>
   </table>
 </section>
 
@@ -230,6 +248,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
     <div class="card"><h3>한두 칸 바뀔 때</h3><p><span class="path">기본 시간표 편집</span>에서 <span class="k">언제부터 바꿀지</span> 날짜를 고르고 수정</p></div>
   </div>
   <p class="stop">그 전 시간표와 교체 기록은 그대로 남습니다.</p>
+  <p class="stop">바뀌는 수업 · 줄어드는 교시에 걸린 앞으로의 교체는 짝까지 없어지고 선생님께 알림이 갑니다. 미리보기의 <b>없어질 교체</b>에서 먼저 확인하세요.</p>
 </section>
 
 <section id="accounts">
@@ -240,19 +259,50 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
     <tr><th>잠긴 계정</th><td><span class="k">잠금 풀기</span></td></tr>
     <tr><th>비밀번호 잊음</th><td>비밀번호를 다시 정해 줍니다.</td></tr>
     <tr><th>휴직 · 퇴직</th><td><span class="k">수업 넘기기</span>로 수업을 넘긴 뒤 재직 체크를 끕니다.</td></tr>
+    <tr><th>행사 권한</th><td>선생님 줄의 <span class="k">행사 권한 주기</span>. 그 선생님은 위쪽 <span class="path">행사</span> 메뉴로 행사를 등록 · 수정 · 취소합니다(오늘 이후 · 14일까지).</td></tr>
     <tr><th>여러 줄 수정</th><td><span class="k">고친 줄 모두 저장</span></td></tr>
   </table>
 </section>
 
 <section id="etc">
-  <h2><span class="n">10</span>학생용 보기 · 백업</h2>
+  <h2><span class="n">10</span>학교 밖 보기 · 백업</h2>
+  <h3>학교 밖 보기</h3>
+  <p><span class="path">관리 › 학교 설정 › 학교 밖 보기</span></p>
+  <ol class="flow">
+    <li><b>조직 만들기</b><span>GitHub 무료 조직 · 영문 이름이 주소가 됩니다</span></li>
+    <li><b>열쇠 만들기</b><span>화면의 <span class="k">설정 방법</span>대로 · 기간 1년</span></li>
+    <li><b>붙여 넣고 켜기</b><span>주소와 QR 코드가 생깁니다</span></li>
+  </ol>
+  <table class="list">
+    <tr><th>보이는 것</th><td>선생님 · 학급 시간표(지난주~4주 뒤). 교체 · 대강 · 행사 반영</td></tr>
+    <tr><th>보이지 않는 것</th><td>실명 · 복무 · 신청 · 메모. 선생님은 <span class="k">공개 이름</span>(국어1 등)으로만</td></tr>
+    <tr><th>올라가는 때</th><td>바뀌면 1~2분 안에 저절로. 학교 PC가 꺼져 있어도 주소는 열립니다.</td></tr>
+    <tr><th>열쇠 만료</th><td>2주 전부터 <span class="path">오늘</span> 화면에 알림 → <span class="k">열쇠 바꾸기</span></td></tr>
+  </table>
   <div class="grid two">
-    <div class="card"><h3>학생용 보기</h3><ul><li><span class="path">관리 › 학교 설정</span>에서 켭니다.</li><li>로그인 없이 보는 주소와 QR 코드가 생깁니다.</li><li>선생님 이름을 가릴 수 있습니다.</li></ul></div>
-    <div class="card"><h3>백업 · 업데이트</h3><ul><li>9시~17시 매시 정각에 자동 백업됩니다.</li><li>마지막 백업 시각은 <span class="path">오늘</span> 화면 아래에 나옵니다.</li><li>업데이트는 바탕화면 <span class="k">바꿀랑 업데이트</span></li></ul></div>
+    <div class="card"><h3>백업</h3><ul><li>9시~19시 매시 정각에 자동 백업됩니다(꺼져 있었으면 다음에 켤 때).</li><li>마지막 백업 시각은 <span class="path">오늘</span> 화면 아래에 나옵니다.</li><li>망가진 백업은 되살릴 때 저절로 건너뜁니다.</li></ul></div>
+    <div class="card"><h3>https 켜기 (나중에)</h3><ul><li>처음 주소(http)는 학교 Wi-Fi에서 비밀번호가 보일 수 있습니다.</li><li>https를 켜면 휴대폰 <b>홈 화면에 추가</b>도 됩니다.</li><li>방법: 앱 <span class="path">도움말 › https 켜기</span></li></ul></div>
+    <div class="card"><h3>USB 백업 · 업데이트</h3><ul><li><span class="path">관리</span> 화면 맨 아래 <span class="k">USB 백업</span>에서 USB를 한 번 고르면, 꽂혀 있을 때마다 복사합니다.</li><li>업데이트는 바탕화면 <span class="k">바꿀랑 업데이트</span>(먼저 백업합니다)</li></ul></div>
   </div>
 </section>
 
+<section id="alerts">
+  <h2><span class="n">11</span>오늘 화면 알림</h2>
+  <p><span class="path">오늘</span> 화면 <b>확인할 것</b>에 뜨면 옆 단추로 바로 고치러 갑니다.</p>
+  <table class="list">
+    <tr><th>백업 없음</th><td>사흘 넘게 없을 때. 교무실 PC가 꺼져 있었는지 봅니다. 켜 두면 다음 정각에 백업합니다.</td></tr>
+    <tr><th>USB 백업</th><td>안 했거나 일주일 넘었을 때. 교무실 PC에 USB를 꽂고 <span class="k">USB 백업</span></td></tr>
+    <tr><th>http 사용</th><td>https 켜기를 권합니다(10번).</td></tr>
+    <tr><th>올리기 실패</th><td>학교 밖 보기. 까닭이 함께 나옵니다. 인터넷 · 열쇠를 확인합니다.</td></tr>
+    <tr><th>열쇠 만료</th><td>새 열쇠를 만들어 <span class="k">열쇠 바꾸기</span></td></tr>
+    <tr><th>교과 비어 있음</th><td>교과를 적어야 대강을 맡을 수 있습니다(없으면 자습만).</td></tr>
+    <tr><th>학기 · 교시</th><td>학기 날짜 · 교시 시간이 비었을 때. <span class="path">관리 › 학교 설정</span>에서 적습니다.</td></tr>
+    <tr><th>남은 수업</th><td>재직 해제한 선생님에게 수업이 남음. <span class="k">수업 넘기기</span>로 넘깁니다.</td></tr>
+  </table>
+  <p class="stop">행사와 겹치는 승인된 신청이 있으면 관리자에게 <b>소식</b>이 옵니다. 신청 내역에서 확인합니다.</p>
+</section>
+
 </main>
-<footer><div class="wrap">바꿀랑 · 관리자용 설명서</div></footer>
+<footer><div class="wrap">바꿀랑 · 관리자용 설명서 · <a href="https://forms.gle/wweJmB8y38NeY2dt6" target="_blank" rel="noopener">의견 보내기 ↗</a></div></footer>
 </body>
 </html>
