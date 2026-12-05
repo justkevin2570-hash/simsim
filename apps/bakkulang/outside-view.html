@@ -257,24 +257,13 @@ table.t td:first-child{font-weight:500;width:30%}
 .back{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:14px}
 .back:hover{color:var(--ink);text-decoration:underline}
 @media print{.back{display:none}}
-/* 관리자용 설명서 탭 (설치 수첩 · 학교 밖 보기) */
-.guide-tabs{display:flex;flex-wrap:wrap;margin:0 0 18px;border:2px solid var(--ink);width:max-content;max-width:100%;background:var(--card)}
-.guide-tabs a{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:15px}
-.guide-tabs a+a{border-left:2px solid var(--ink)}
-.guide-tabs a:hover{background:var(--sigsoft)}
-.guide-tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
-.guide-tabs small{font-weight:400;font-size:12.5px;color:var(--muted)}
-.guide-tabs a[aria-current="page"] small{color:inherit;opacity:.75}
-.guide-tabs a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
-@media print{.guide-tabs{display:none}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="in">
  <div>
-  <a class="back" href="../bakkulang.html">← 바꿀랑 소개</a><br>
-  <nav class="guide-tabs" aria-label="관리자용 설명서"><a href="admin.html">설치 수첩</a><a href="outside-view.html" aria-current="page">학교 밖 보기 <small>선택</small></a></nav>
+  <a class="back" href="admin.html#s8">← 관리자 설치 수첩 8번으로</a><br>
   <span class="who">관리자용</span>
   <h1>학교 밖 보기 세팅 수첩<br>휴대폰으로 시간표 보기</h1>
   <p class="lead">학교 PC가 꺼져 있어도 선생님들이 휴대폰으로 시간표를 보는 주소를 만듭니다. 정거장을 하나씩 따라 하고 <b>끝냈어요</b>를 누르세요.</p>
