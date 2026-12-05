@@ -192,9 +192,26 @@ table.t td:first-child{font-weight:500;width:30%}
 @keyframes packetv{from{top:0}to{top:calc(100% - 16px)}}
 @media(max-width:560px){.slip{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:1px solid var(--line)}.stop>header{grid-template-columns:auto minmax(0,1fr)}.stop>header .time{grid-column:2;justify-self:start}.num{width:46px;height:46px;font-size:22px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-/* 사이트로 돌아가는 링크 */
+/* 8번(선택) 학교 밖 보기: 접었다 펴는 요약과 세팅 수첩 링크 */
+.opt{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--ink);padding:0 7px;margin-left:6px;vertical-align:middle;background:var(--card);color:var(--ink)}
+.stop.optional{border-style:dashed}
+.stop.optional .num{background:var(--card);color:var(--ink);border:2px dashed var(--ink)}
+.stop.optional.ok .num{background:var(--sig);border-style:solid}
+.peek{border:2px solid var(--ink);background:var(--card)}
+.peek summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-weight:700}
+.peek summary::-webkit-details-marker{display:none}
+.peek summary::after{content:"펼치기 +";font-size:13px;font-weight:500;color:var(--muted)}
+.peek[open] summary::after{content:"접기 −"}
+.peek summary:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.peek ol{margin:0;padding:4px 14px 12px 34px;border-top:1px solid var(--line);font-size:14.5px;display:grid;gap:4px}
+.peek ol b{font-weight:700}
+.golink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:2px solid var(--ink);background:var(--sig);color:#111;font-weight:700;text-decoration:none;font-size:15.5px}
+.golink:hover{background:var(--ink);color:var(--bg)}
+.golink:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+/* 홈페이지 덧붙임 */
 .back{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:14px}
 .back:hover{color:var(--ink);text-decoration:underline}
+.who{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;background:var(--sig);color:#111;padding:2px 10px;margin-bottom:10px}
 @media print{.back{display:none}}
 </style>
 </head>
@@ -203,8 +220,9 @@ table.t td:first-child{font-weight:500;width:30%}
 <header class="top"><div class="in">
  <div>
   <a class="back" href="../bakkulang.html">← 바꿀랑 소개</a><br>
+  <span class="who">관리자용</span>
   <h1>바꿀랑 설치 수첩<br>관리자 선생님용</h1>
-  <p class="lead">교무실 PC 한 대에 설치하면, 선생님들은 자리 PC 브라우저로 접속해 시간표를 보고 수업 교체를 신청합니다. 일곱 정거장을 차례로 따라가며 한 장씩 끝낼 때마다 <b>끝냈어요</b>를 누르세요. 이 브라우저가 어디까지 했는지 기억합니다.</p>
+  <p class="lead">교무실 PC 한 대에 설치하면, 선생님들은 자리 PC 브라우저로 접속해 시간표를 보고 수업 교체를 신청합니다. 일곱 정거장(그리고 선택 8번)을 차례로 따라가며 한 장씩 끝낼 때마다 <b>끝냈어요</b>를 누르세요. 이 브라우저가 어디까지 했는지 기억합니다.</p>
  </div>
  <div class="facts">
   <div><b>약 1시간</b><span>처음부터 계정 나눠 주기까지</span></div>
@@ -261,20 +279,21 @@ table.t td:first-child{font-weight:500;width:30%}
      <div class="win"><div class="wb"><i></i><i></i><span>설치</span></div><div class="wc term">6. 서버 켜기 … <span class="ok">열림</span><br>7. 관리자 계정<br>&nbsp;&nbsp;관리자 아이디: <span class="sig">admin</span><br>&nbsp;&nbsp;비밀번호(8자 이상): <span class="sig">●●●●●●●●●●</span><br>&nbsp;&nbsp;한 번 더: <span class="sig">●●●●●●●●●●</span><br>&nbsp;&nbsp;<span class="ok">관리자 계정 'admin'를 만들었습니다.</span><br>8. 방화벽 · 절전 · 자동 백업 … <span class="ok">완료</span><br>9. 업데이트 받을 준비 … <span class="ok">연결</span></div></div>
     </div>
    </div>
-   <footer><button class="done" type="button">끝냈어요</button><a class="next" href="#s3">다음: 주소 알리기 →</a></footer>
+   <footer><button class="done" type="button">끝냈어요</button><a class="next" href="#s3">다음: 주소·아이콘 나눠 주기 →</a></footer>
   </article>
 
   <!-- 3 주소 -->
-  <article class="stop" id="s3" data-k="주소" data-s="선생님께 알리기">
-   <header><div class="num">3</div><div><span class="kick">설치</span><h2>선생님께 안내할 주소</h2></div><span class="time">5분</span></header>
+  <article class="stop" id="s3" data-k="주소" data-s="주소·아이콘 나눠 주기">
+   <header><div class="num">3</div><div><span class="kick">설치</span><h2>선생님께 주소와 아이콘 나눠 주기</h2></div><span class="time">5분</span></header>
    <div class="body">
     <div>
-     <p>설치 마지막 화면과 프로젝트 폴더의 <b>설치 결과.txt</b>에 주소가 나옵니다. 선생님들은 아무것도 설치하지 않고 이 주소를 크롬·엣지에서 열기만 하면 됩니다.</p>
+     <p>설치 마지막 화면과 <b>설치 결과.txt</b>에 주소가 나옵니다. 바탕화면의 <b>바꿀랑 (교사)</b> 아이콘도 이 주소를 여는 바로가기라, 선생님은 아이콘을 더블클릭하거나 주소를 열면 됩니다.</p>
      <ul class="todo">
       <li><span>마지막 화면의 주소를 옮겨 적기</span></li>
       <li><span>선생님 자리 PC 한 대에서 직접 열어 보기</span></li>
-      <li><span>메신저·쪽지로 선생님들께 알리기</span></li>
+      <li><span>바탕화면 <b>바꿀랑 (교사)</b> 아이콘을 복사해 메신저로 보내고, 주소도 함께 알리기</span></li>
      </ul>
+     <div class="note">선생님 PC에서는 아이콘 모양이 기본 브라우저 모양으로 보일 수 있습니다. 교무실 PC 주소가 바뀌면 <b>바꿀랑 업데이트</b>를 한 번 눌러 아이콘을 새 주소로 맞춘 뒤 다시 나눠 주세요.</div>
      <div class="note">교무실 PC에서는 되는데 선생님 PC에서 안 열리면 교내망이 나뉘어 있을 수 있습니다. 정보부에 "선생님 PC에서 교무실 PC <b>3000번</b>으로 접속되게 해 달라"고 요청하세요. 바뀌지 않는 <b>고정 IP</b>도 함께 여쭤 보면 좋습니다.</div>
     </div>
     <div class="pics">
@@ -322,15 +341,15 @@ table.t td:first-child{font-weight:500;width:30%}
     <div>
      <p><b>관리 › 시간표 양식 가져오기</b>에서 합니다. 시간표 프로그램에서 뽑은 최종 시간표 엑셀을 원본으로 씁니다.</p>
      <ul class="todo">
-      <li><span><b>빈 양식 내려받기</b></span></li>
-      <li><span>원본과 빈 양식을 Claude나 ChatGPT에 함께 올리고, 양식의 [AI에게 맡기기] 시트 <b>파란 칸</b>을 복사해 붙여 넣기(편제표도 올리면 과목 이름이 정확)</span></li>
-      <li><span>AI가 채운 양식에서 [선생님] 교과, [과목] 노란 '확인 필요' 보기</span></li>
+      <li><span>원본이 <b>전체 교사 시간표</b>(선생님마다 과목 줄·반 줄) 모양이면 AI 없이 그대로 올리기</span></li>
+      <li><span>다른 모양이면 <b>빈 양식</b>을 받아 원본과 함께 Claude나 ChatGPT에 올리고, [AI에게 맡기기] 시트 <b>파란 칸</b>을 붙여 넣기</span></li>
+      <li><span>AI가 채운 양식에서 [선생님] 교과, [과목] '확인 필요' 보기</span></li>
       <li><span><b>올려서 확인하기</b> → <b>반영 전 확인</b>의 문제 고치기 → <b>기본 시간표에 반영</b></span></li>
      </ul>
      <div class="note">올려서 확인하기만으로는 바뀌지 않습니다. 문제는 줄 번호로 알려 줍니다(예: 수업 시트 23번째 줄). 학기 중이면 '○월 ○일부터 바꾸기'를 고르세요. 직접 적고 싶으면 [수업]에 한 줄에 수업 하나씩 적습니다.</div>
     </div>
     <div class="pics">
-     <div class="flow" aria-label="순서"><div>빈 양식<br>받기</div><div>AI로<br>옮기기</div><div class="hl">올려서<br>확인하기</div><div>반영</div></div>
+     <div class="flow" aria-label="순서"><div>원본<br>준비</div><div>(필요하면)<br>AI로 옮기기</div><div class="hl">올려서<br>확인하기</div><div>반영</div></div>
      <div class="sheet" role="img" aria-label="엑셀 양식의 수업 시트 예시">
       <div class="sc"><table>
        <tr><th>요일</th><th>교시</th><th>반</th><th>과목</th><th>선생님</th><th>세트</th></tr>
@@ -401,6 +420,38 @@ table.t td:first-child{font-weight:500;width:30%}
      </div>
     </div>
    </div>
+   <footer><button class="done" type="button">끝냈어요</button><a class="next" href="#s8">다음: 학교 밖 보기(선택) →</a></footer>
+  </article>
+
+  <!-- 8 학교 밖 보기 (선택) -->
+  <article class="stop optional" id="s8" data-k="학교 밖 보기" data-s="(선택) 휴대폰으로 보기">
+   <header><div class="num">8</div><div><span class="kick">켠 뒤 · 원하는 학교만</span><h2>학교 밖 보기 <span class="opt">선택</span></h2></div><span class="time">약 20분</span></header>
+   <div class="body">
+    <div>
+     <p>학교 PC가 꺼져 있어도 선생님들이 <b>휴대폰으로 시간표를 보는 주소</b>를 만듭니다. 꼭 하지 않아도 바꿀랑은 그대로 씁니다.</p>
+     <ul class="todo">
+      <li><span>실명·복무는 빼고 <b>공개 이름</b>(국어1 …)으로만 보입니다</span></li>
+      <li><span>무료 GitHub 계정 하나와 학교 조직, 열쇠(1년마다 바꾸기)가 필요합니다</span></li>
+      <li><span>자세한 순서는 오른쪽 <b>세팅 수첩</b>을 따라 하세요</span></li>
+     </ul>
+     <div class="note">켜는 곳: <b>관리 › 학교 설정 › 학교 밖 보기</b>. 하지 않을 학교는 이 정거장을 건너뛰어도 됩니다.</div>
+    </div>
+    <div class="pics">
+     <details class="peek">
+      <summary>7단계 한눈에 보기</summary>
+      <ol>
+       <li><b>알아보기</b> · 무엇이 보이고 안 보이나</li>
+       <li><b>GitHub 가입</b> · 본인 이메일로</li>
+       <li><b>학교 조직 만들기</b> · 조직 이름이 주소가 됨</li>
+       <li><b>열쇠 만들기</b> · 가장 꼼꼼히</li>
+       <li><b>바꿀랑에 붙여 넣고 켜기</b> · 주소와 QR</li>
+       <li><b>선생님께 알리기</b> · ☆로 내 시간표 고정</li>
+       <li><b>그다음은 저절로</b> · 열쇠만 1년마다</li>
+      </ol>
+     </details>
+     <a class="golink" href="outside-view.html">학교 밖 보기 세팅 수첩 열기 →</a>
+    </div>
+   </div>
    <footer><button class="done" type="button">끝냈어요</button><a class="next" href="#care">부록: 업데이트 · 백업 →</a></footer>
   </article>
 
@@ -428,7 +479,7 @@ table.t td:first-child{font-weight:500;width:30%}
     <div class="card"><span class="tag">바꿀랑 업데이트</span><h3>새 버전 받기</h3><p>바탕화면 아이콘 더블클릭. 먼저 백업하고, 새 버전이 안 열리면 옛 버전으로 저절로 되돌립니다. 자료는 건드리지 않습니다.</p></div>
     <div class="card"><span class="tag">백업</span><h3>9시~19시 매시 자동</h3><p><code>C:\BaggulrangData\backups</code>에 쌓입니다. 관리 화면 맨 아래 <b>USB 백업</b>에서 USB를 한 번 골라 두면 꽂을 때마다 복사합니다(일주일에 한 번은 꽂기).</p></div>
     <div class="card"><span class="tag">되살리기</span><h3>업데이트 뒤 이상하면</h3><p>프로젝트 폴더에서 <code>scripts\restore.ps1</code> 실행 → 가장 최근 백업으로.</p></div>
-    <div class="card"><span class="tag">학교 밖 보기</span><h3>PC가 꺼져도 휴대폰으로</h3><p>관리 › 학교 설정 › 학교 밖 보기. 실명·복무를 뺀 사본을 학교 GitHub 조직에 올립니다. 열쇠는 이 PC에만 저장. 설정은 <b>docs/outside-view.md</b>.</p></div>
+    <div class="card"><span class="tag">학교 밖 보기</span><h3>PC가 꺼져도 휴대폰으로</h3><p>관리 › 학교 설정 › 학교 밖 보기. 실명·복무를 뺀 사본을 학교 GitHub 조직에 올립니다. 열쇠는 이 PC에만 저장. 설정은 <a href="#s8">8번 정거장(선택)</a>.</p></div>
     <div class="card"><span class="tag">지우기</span><h3>제거.cmd</h3><p>서버·자동 백업·방화벽 규칙·아이콘·설치 폴더를 지웁니다. 자료는 <b>삭제</b>를 입력했을 때만 지웁니다.</p></div>
    </div>
   </section>
@@ -444,7 +495,7 @@ table.t td:first-child{font-weight:500;width:30%}
     <tr><td>관리자 비밀번호를 잊음</td><td>프로젝트 폴더 PowerShell에서 <code>$env:DB_FILE="C:\BaggulrangData\baggulrang.db"; node runtime\scripts\setup.cjs admin 새비밀번호</code></td></tr>
     <tr><td>선생님 휴직·전출</td><td>교사 · 계정 '수업 넘기기' 후 재직 체크 끄기. 지난 기록은 원래 이름으로 남음</td></tr>
    </table></div>
-   <p class="end">휴대폰으로 로그인해 쓰기(앱 설치·알림)는 HTTPS 주소가 필요해 교내 PC로 먼저 써 본 뒤 정보부와 상의해 켭니다. 화면 그림은 예시이고 이름은 지어낸 것입니다.</p>
+   <p class="end">휴대폰으로 로그인해 쓰기(앱 설치·알림)는 HTTPS 주소가 필요해 교내 PC로 먼저 써 본 뒤 정보부와 상의해 켭니다. 화면 그림은 예시이고 이름은 지어낸 것입니다. 바꿀랑 · 관리자용 설명서 · <a href="https://forms.gle/wweJmB8y38NeY2dt6" target="_blank" rel="noopener">의견 보내기 ↗</a></p>
   </section>
  </main>
 </div>
@@ -457,8 +508,9 @@ L.innerHTML=stops.map((s,i)=>`<li><a href="#${s.id}"><div class="d"><span>${i+1}
 const lis=[...L.children];
 const KEY="baggulrang-guide-done";
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch{}
+const need=stops.filter(s=>!s.classList.contains("optional"));
 const paint=()=>{stops.forEach((s,i)=>{const ok=done.has(s.id);s.classList.toggle("ok",ok);lis[i].classList.toggle("ok",ok);s.querySelector(".done").textContent=ok?"끝냈어요 ✓":"끝냈어요";s.querySelector(".done").setAttribute("aria-pressed",ok)});
- document.getElementById("pc").textContent=`${done.size} / ${stops.length}`;document.getElementById("pb").style.width=(done.size/stops.length*100)+"%";
+ const n=need.filter(s=>done.has(s.id)).length;document.getElementById("pc").textContent=`${n} / ${need.length}`;document.getElementById("pb").style.width=(n/need.length*100)+"%";
  try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch{}};
 stops.forEach(s=>s.querySelector(".done").addEventListener("click",()=>{done.has(s.id)?done.delete(s.id):done.add(s.id);paint()}));
 paint();
