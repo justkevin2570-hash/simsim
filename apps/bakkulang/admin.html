@@ -192,6 +192,16 @@ table.t td:first-child{font-weight:500;width:30%}
 @keyframes packetv{from{top:0}to{top:calc(100% - 16px)}}
 @media(max-width:560px){.slip{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:1px solid var(--line)}.stop>header{grid-template-columns:auto minmax(0,1fr)}.stop>header .time{grid-column:2;justify-self:start}.num{width:46px;height:46px;font-size:22px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* 관리자용 설명서 탭 (설치 수첩 · 학교 밖 보기) */
+.guide-tabs{display:flex;flex-wrap:wrap;margin:0 0 18px;border:2px solid var(--ink);width:max-content;max-width:100%;background:var(--card)}
+.guide-tabs a{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:15px}
+.guide-tabs a+a{border-left:2px solid var(--ink)}
+.guide-tabs a:hover{background:var(--sigsoft)}
+.guide-tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.guide-tabs small{font-weight:400;font-size:12.5px;color:var(--muted)}
+.guide-tabs a[aria-current="page"] small{color:inherit;opacity:.75}
+.guide-tabs a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+@media print{.guide-tabs{display:none}}
 /* 사이트로 돌아가는 링크 */
 .back{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:14px}
 .back:hover{color:var(--ink);text-decoration:underline}
@@ -203,6 +213,7 @@ table.t td:first-child{font-weight:500;width:30%}
 <header class="top"><div class="in">
  <div>
   <a class="back" href="../bakkulang.html">← 바꿀랑 소개</a><br>
+  <nav class="guide-tabs" aria-label="관리자용 설명서"><a href="admin.html" aria-current="page">설치 수첩</a><a href="outside-view.html">학교 밖 보기 <small>선택</small></a></nav>
   <h1>바꿀랑 설치 수첩<br>관리자 선생님용</h1>
   <p class="lead">교무실 PC 한 대에 설치하면, 선생님들은 자리 PC 브라우저로 접속해 시간표를 보고 수업 교체를 신청합니다. 일곱 정거장을 차례로 따라가며 한 장씩 끝낼 때마다 <b>끝냈어요</b>를 누르세요. 이 브라우저가 어디까지 했는지 기억합니다.</p>
  </div>
