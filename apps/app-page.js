@@ -60,3 +60,13 @@
     window.addEventListener('hashchange', function () { openFor(location.hash); });
     openFor(location.hash);
 })();
+
+// 사용 설명서를 따로 뗀 앱(서서니 노트): 예전 주소(소개 페이지#manual, #장 이름)로 들어오면 설명서 페이지로 보냄
+// 앱의 「…」 → 도움말 → 사용 설명서가 소개 페이지#manual을 열기 때문
+(function () {
+    var m = document.querySelector('#manual[data-manual]');
+    if (!m || location.hash.length < 2) return;
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id === 'manual') location.replace(m.getAttribute('data-manual'));
+    else if (!document.getElementById(id)) location.replace(m.getAttribute('data-manual') + location.hash);
+})();

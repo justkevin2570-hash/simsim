@@ -18,7 +18,8 @@
 - `Math/select.html`, `Math/고등학교 수학/…`: 수업 자료 페이지. 현재 메인 메뉴에서는 연결하지 않음
 - `work.html`: 예전 업무 자동화 페이지. 메뉴에서 빠졌지만 파일은 남겨둠
 - `teachers.html`: 예전 동료교사 사이트 페이지. 메인 펼침 메뉴로 옮기면서 링크는 끊었지만 파일은 남겨둠
-- `apps/ssnnote.html`: 서서니 노트 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 사용 설명서, 자주 묻는 질문). 휴대폰에서는 받기 대신 "PC 전용". 화면 사진은 2개씩 2줄로 두고, 누르면 그 자리에서 크게 보임(아무 곳이나 누르거나 Esc로 닫힘). 사진은 `images/apps/ssnnote/`에 목록용 600px(`이름.webp`)과 크게 보기용 1600px(`이름-large.webp`) WebP 두 가지로 둠. 의견 보내기는 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결. 업데이트 소식은 자료가 생기면 추가. 사용 설명서(`#manual`)는 사용자가 준 17장짜리 펼침 설명서로, 앱의 「…」 → 도움말 → 사용 설명서가 이 자리를 엶(따로 떼지 말 것). 장 펼치기 동작은 `app-page.js`, 모양은 `style.css`의 `.manual`. 사용자가 새 파일을 주면 그 안의 `<style>`·`<script>`를 공통 파일로 옮김
+- `apps/ssnnote.html`: 서서니 노트 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 사용 설명서, 자주 묻는 질문). 휴대폰에서는 받기 대신 "PC 전용". 화면 사진은 2개씩 2줄로 두고, 누르면 그 자리에서 크게 보임(아무 곳이나 누르거나 Esc로 닫힘). 사진은 `images/apps/ssnnote/`에 목록용 600px(`이름.webp`)과 크게 보기용 1600px(`이름-large.webp`) WebP 두 가지로 둠. 의견 보내기는 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결. 업데이트 소식은 자료가 생기면 추가. 사용 설명서 칸(`#manual`)에는 한 줄 링크만 두고, 17장짜리 펼침 설명서는 따로 뗀 `apps/ssnnote/manual.html`에 있음(화면이 너무 길어져서). 앱의 「…」 → 도움말 → 사용 설명서가 `ssnnote.html#manual`(또는 `#장-이름`)을 열기 때문에, 그 주소로 들어오면 `app-page.js`가 설명서 페이지로 보냄(`data-manual`). 장 펼치기 동작은 `app-page.js`, 모양은 `style.css`의 `.manual`. 사용자가 새 설명서 파일을 주면 그 안의 `<style>`·`<script>`를 공통 파일로 옮김
+- `apps/ssnnote/manual.html`: 서서니 노트 사용 설명서 페이지(17장 펼침, 목차, 모두 펼치기·접기). 맨 위 "← 서서니 노트 소개"
 - `apps/symmetry-rush.html`: Symmetry Rush 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/symmetry-rush/`
 - `apps/gukbo.html`: 국보 찾아 삼만리 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/gukbo/`
 - `apps/bakkulang.html`: 바꿀랑 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 사용 설명서, 의견 보내기). 사진은 `images/apps/bakkulang/`
