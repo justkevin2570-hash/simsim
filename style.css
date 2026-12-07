@@ -236,7 +236,7 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 .app-hero { text-align: center; margin-bottom: 40px; }
 .app-hero .sub { margin-top: 8px; color: var(--ink-soft); }
 .app-hero .meta { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
-.app-hero .actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.app-hero .actions { display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .app-hero .get { font-size: .95rem; padding: 10px 22px; }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
@@ -308,6 +308,8 @@ footer { margin-top: 64px; color: var(--ink-soft); font-size: .85rem; letter-spa
   .app-desc { white-space: nowrap; }
   .badge { margin-left: 0; }
   .features { grid-template-columns: 1fr 1fr; }
+  .app-hero .actions { gap: 8px; }
+  .app-hero .get { padding: 10px 14px; }
   .peer { padding: 20px 18px 16px; }
   .peer-top .icon { display: none; }
   .peer-row { gap: 12px; }
@@ -346,6 +348,8 @@ footer { margin-top: 64px; color: var(--ink-soft); font-size: .85rem; letter-spa
 /* 앱 소개 맨 위 "사용 설명서" 버튼: 받기보다 덜 눈에 띄게 테두리만 */
 .get-guide { background: transparent; color: #5a6d53; border: 1.5px solid var(--sage-strong); }
 .get-guide:hover { background: var(--sage-soft); }
+.get-two { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.25; }  /* 버튼 글자 두 줄: 사용 설명서 / (관리자용) */
+.get-two small { font-size: .8em; }
 
 /* ── 움직임 줄이기 설정을 켠 사용자에게는 움직임 효과 끄기 ── */
 @media (prefers-reduced-motion: reduce) {
