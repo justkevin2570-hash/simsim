@@ -18,13 +18,14 @@
 - `Math/select.html`, `Math/고등학교 수학/…`: 수업 자료 페이지. 현재 메인 메뉴에서는 연결하지 않음
 - `work.html`: 예전 업무 자동화 페이지. 메뉴에서 빠졌지만 파일은 남겨둠
 - `teachers.html`: 예전 동료교사 사이트 페이지. 메인 펼침 메뉴로 옮기면서 링크는 끊었지만 파일은 남겨둠
-- `apps/ssnnote.html`: 서서니 노트 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 자주 묻는 질문). 휴대폰에서는 받기 대신 "PC 전용". 화면 사진은 2개씩 2줄로 두고, 누르면 그 자리에서 크게 보임(아무 곳이나 누르거나 Esc로 닫힘). 사진은 `images/apps/ssnnote/`에 목록용 600px(`이름.webp`)과 크게 보기용 1600px(`이름-large.webp`) WebP 두 가지로 둠. 의견 보내기는 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결. 업데이트 소식은 자료가 생기면 추가
+- `apps/ssnnote.html`: 서서니 노트 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 사용 설명서, 자주 묻는 질문). 휴대폰에서는 받기 대신 "PC 전용". 화면 사진은 2개씩 2줄로 두고, 누르면 그 자리에서 크게 보임(아무 곳이나 누르거나 Esc로 닫힘). 사진은 `images/apps/ssnnote/`에 목록용 600px(`이름.webp`)과 크게 보기용 1600px(`이름-large.webp`) WebP 두 가지로 둠. 의견 보내기는 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결. 업데이트 소식은 자료가 생기면 추가. 사용 설명서(`#manual`)는 사용자가 준 17장짜리 펼침 설명서로, 앱의 「…」 → 도움말 → 사용 설명서가 이 자리를 엶(따로 떼지 말 것). 장 펼치기 동작은 `app-page.js`, 모양은 `style.css`의 `.manual`. 사용자가 새 파일을 주면 그 안의 `<style>`·`<script>`를 공통 파일로 옮김
 - `apps/symmetry-rush.html`: Symmetry Rush 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/symmetry-rush/`
 - `apps/gukbo.html`: 국보 찾아 삼만리 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 의견 보내기). 사진은 `images/apps/gukbo/`
 - `apps/bakkulang.html`: 바꿀랑 소개 페이지 (소개, 주요 기능, 화면 둘러보기, 사용 설명서, 의견 보내기). 사진은 `images/apps/bakkulang/`
 - `apps/bakkulang/teacher.html`, `apps/bakkulang/admin.html`: 사용자가 준 바꿀랑 교사용 수첩·관리자용 설치 수첩. 정거장 7개를 따라 하며 "끝냈어요"를 누르면 그 브라우저에 진행이 저장되고(localStorage), 교체 화면 움직이는 예시가 있음. 앱과 같은 자체 디자인을 그대로 두고, 맨 위 "← 바꿀랑 소개" 링크(`.back`)와 탭 아이콘만 있으면 됨(사용자가 새 파일을 주면 이 둘이 빠졌는지 확인)
 - `apps/bakkulang/outside-view.html`: 사용자가 준 바꿀랑 학교 밖 보기 세팅 수첩(정거장 7개). 관리자 설치 수첩의 8번 정거장(선택, 점선 카드)에서 "7단계 한눈에 보기" 토글과 "세팅 수첩 열기" 버튼으로 연결하고, 맨 위 돌아가기 링크는 `admin.html#s8`("← 관리자 설치 수첩 8번으로"). 사용자가 새 admin.html을 주면 8번 정거장·7번의 "다음" 링크·부록 2 링크를 다시 넣고, 진행 표시는 선택 정거장을 빼고 "○ / 7"로 셈
 - `apps/bakkulang/fonts/`: 바꿀랑 수첩 세 개(교사용·관리자용·학교 밖 보기)가 쓰는 글꼴. 사용자가 준 Guide Sans·Guide Mono(IBM Plex를 줄인 것, OFL 라이선스 `OFL.txt` 함께 둠). 수첩은 구글 폰트 대신 `fonts/fonts.css`를 불러옴. 사용자가 새 수첩 파일을 주면 구글 폰트 링크가 다시 들어왔는지 확인
+- 사용 설명서가 있는 앱 소개 페이지(서서니 노트, 바꿀랑)는 맨 위 받기 옆에 테두리만 있는 "사용 설명서" 버튼(`.get-guide`, `#manual`로 내려감)을 두고, 설명서 칸은 화면 둘러보기 다음에 둠
 - 네 앱 소개 페이지의 의견 보내기는 모두 같은 구글 설문지(`https://forms.gle/wweJmB8y38NeY2dt6`)로 연결
 - `apps/app-page.js`: 앱 소개 페이지 공통 동작 (휴대폰 "PC 전용" 바꾸기, 화면 사진 크게 보기). 새 앱 소개 페이지는 `apps/ssnnote.html`을 본떠 만들고 이 파일을 불러옴
 - `images/apps/`: 개발 앱 아이콘(서서니 노트, Symmetry Rush, 국보 찾아 삼만리, 128px PNG). 지금은 페이지에서 쓰지 않지만 나중에 쓸 수 있어 남겨둠. 지우지 않음

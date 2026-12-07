@@ -37,3 +37,26 @@
         if (opener) opener.focus();
     });
 })();
+
+// 사용 설명서: 주소의 #장 · #소제목으로 오면 그 장을 펼쳐서 보여 줌, 모두 펼치기/접기
+(function () {
+    function openFor(hash) {
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return;
+        var ch = el.closest('details.ch');
+        if (ch) ch.open = true;
+        el.scrollIntoView({ block: 'start' });
+    }
+    document.querySelectorAll('.manual a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function () { setTimeout(function () { openFor(a.getAttribute('href')); }, 0); });
+    });
+    document.querySelectorAll('.manual [data-all]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var on = b.getAttribute('data-all') === 'open';
+            document.querySelectorAll('.manual details.ch').forEach(function (d) { d.open = on; });
+        });
+    });
+    window.addEventListener('hashchange', function () { openFor(location.hash); });
+    openFor(location.hash);
+})();
