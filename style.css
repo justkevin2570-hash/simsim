@@ -236,7 +236,7 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 .app-hero { text-align: center; margin-bottom: 40px; }
 .app-hero .sub { margin-top: 8px; color: var(--ink-soft); }
 .app-hero .meta { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
-.app-hero .actions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 20px; }
+.app-hero .actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .app-hero .get { font-size: .95rem; padding: 10px 22px; }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
