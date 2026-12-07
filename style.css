@@ -314,6 +314,39 @@ footer { margin-top: 64px; color: var(--ink-soft); font-size: .85rem; letter-spa
   .peer-link .peer-sub { display: block; margin: 2px 0 0; }
 }
 
+/* ── 앱 사용 설명서 (서서니 노트 소개 페이지의 #manual) ── */
+.manual .toc { list-style: none; padding: 0; margin: 14px 0 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.manual .toc a { display: flex; gap: 8px; align-items: baseline; padding: 8px 12px; border-radius: 10px; background: var(--neutral-soft); color: var(--ink); text-decoration: none; font-size: .92rem; }
+.manual .toc a:hover { background: var(--sage-soft); }
+.manual .n { color: var(--sage-strong); font-weight: 700; min-width: 1.4em; }
+.manual .ch-tools { display: flex; gap: 8px; justify-content: flex-end; margin: 14px 0 4px; }
+.manual .ch-tools .btn { font-size: .85rem; padding: 6px 12px; }
+.manual details.ch { border-top: 1px solid var(--line); }
+.manual details.ch > summary { list-style: none; cursor: pointer; padding: 15px 0; display: flex; gap: 8px; font-weight: 700; font-size: 1.02rem; }
+.manual details.ch > summary::-webkit-details-marker { display: none; }
+.manual details.ch > summary::after { content: '›'; margin-left: auto; color: var(--ink-soft); transition: transform .2s; }
+.manual details.ch[open] > summary::after { transform: rotate(90deg); }
+.manual details.ch > summary:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; border-radius: 6px; }
+.manual .ch-body { padding: 0 2px 18px; font-size: .95rem; line-height: 1.75; }
+.manual .ch-body h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--sage-strong); scroll-margin-top: 16px; }
+.manual .ch-body p, .manual .ch-body ul, .manual .ch-body ol { margin: 6px 0; }
+.manual .ch-body ul, .manual .ch-body ol { padding-left: 1.3em; }
+.manual .ch-body li { margin: 3px 0; }
+.manual .ch-body blockquote { margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: var(--sage-soft); color: #5a6d53; }
+.manual .ch-body code, .manual .ch-body kbd { font-family: inherit; font-size: .88em; background: var(--neutral-soft); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
+.manual .ch-body a { color: var(--accent-strong); }
+.manual .tbl { overflow-x: auto; margin: 10px 0; }
+.manual .ch-body pre { overflow-x: auto; margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: var(--neutral-soft); line-height: 1.6; }  /* 메뉴 그림: 휴대폰에서는 상자 안에서 옆으로 밀어 봄 */
+.manual .ch-body pre code { font-family: Consolas, "D2Coding", ui-monospace, monospace; font-size: .82rem; background: none; border: 0; padding: 0; }
+.manual table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.manual th, .manual td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+.manual th { background: var(--neutral-soft); white-space: nowrap; }
+.manual details.ch { scroll-margin-top: 16px; }
+
+/* 앱 소개 맨 위 "사용 설명서" 버튼: 받기보다 덜 눈에 띄게 테두리만 */
+.get-guide { background: transparent; color: #5a6d53; border: 1.5px solid var(--sage-strong); }
+.get-guide:hover { background: var(--sage-soft); }
+
 /* ── 움직임 줄이기 설정을 켠 사용자에게는 움직임 효과 끄기 ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
