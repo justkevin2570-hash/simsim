@@ -10,7 +10,7 @@
 <style>
 /* IDEA 따라 하며 체크하는 설치 수첩: 왼쪽 세로 노선(지금 읽는 곳·끝낸 곳), 오른쪽 정거장 한 장씩
    COLOUR 종이 #f2f2ee, 먹 #111, 신호 주황 #ff6a3d, 교체 칸 초록·노랑(앱과 같은 뜻)
-   TYPE Guide Sans(IBM Plex Sans KR 줄인 것, fonts/) 700/400, 명령·주소만 Mono */
+   TYPE IBM Plex Sans KR(fonts/ 에 줄여 넣은 Guide Sans) 700/400, 명령·주소만 Mono */
 :root{color-scheme:light dark;--bg:light-dark(#f2f2ee,#161614);--card:light-dark(#fff,#1f1f1c);--ink:light-dark(#111,#ececE6);--muted:light-dark(#55554f,#a8a8a0);--line:light-dark(#d4d4cc,#3a3a35);--sig:#ff6a3d;--sigsoft:light-dark(#fff4ef,#3a2118);--green:light-dark(#bbf7d0,#1f5135);--yellow:light-dark(#fef08a,#5a4d12);--pink:light-dark(#ffd6e0,#5a2232)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -207,7 +207,7 @@ table.t td:first-child{font-weight:500;width:30%}
 .golink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:2px solid var(--ink);background:var(--sig);color:#111;font-weight:700;text-decoration:none;font-size:15.5px}
 .golink:hover{background:var(--ink);color:var(--bg)}
 .golink:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
-/* 홈페이지 덧붙임 */
+/* 앱 안 덧붙임 */
 .back{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:14px}
 .back:hover{color:var(--ink);text-decoration:underline}
 .who{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;background:var(--sig);color:#111;padding:2px 10px;margin-bottom:10px}
@@ -223,7 +223,7 @@ table.t td:first-child{font-weight:500;width:30%}
   <a class="back" href="../bakkulang.html">← 바꿀랑 소개</a><br>
   <span class="who">관리자용</span>
   <h1>바꿀랑 설치 수첩<br>관리자 선생님용</h1>
-  <p class="lead">교무실 PC 한 대에 설치하면, 선생님들은 자리 PC 브라우저로 접속해 시간표를 보고 수업 교체를 신청합니다. 일곱 정거장(그리고 선택 8번)을 차례로 따라가며 한 장씩 끝낼 때마다 <b>끝냈어요</b>를 누르세요. 이 브라우저가 어디까지 했는지 기억합니다.</p>
+  <p class="lead">교무실 PC 한 대에 설치하면, 선생님들은 자리 PC 브라우저로 접속해 시간표를 보고 수업 교체를 신청합니다. 일곱 정거장(그리고 선택 8번)을 차례로 따라가며 한 장씩 끝낼 때마다 <b>끝냈어요</b>를 누르세요. 이 브라우저가 어디까지 했는지 기억합니다. 이미 설치를 마쳤다면 <a href="#s4">4번</a>부터 보세요.</p>
  </div>
  <div class="facts">
   <div><b>약 1시간</b><span>처음부터 계정 나눠 주기까지</span></div>
@@ -237,7 +237,7 @@ table.t td:first-child{font-weight:500;width:30%}
   <div class="prog"><span id="pn">진행</span><b id="pc">0 / 7</b></div>
   <div class="bar" aria-hidden="true"><i id="pb"></i></div>
   <ol class="line" id="line"></ol>
-  <div class="apx"><b>찾아보기</b><a href="#how">어떻게 돌아가나</a><a href="#care">업데이트 · 백업</a><a href="#trouble">문제가 생겼을 때</a></div>
+  <div class="apx"><b>찾아보기</b><a href="#how">어떻게 돌아가나</a><a href="#term">새 학기 · 새 학년</a><a href="#care">업데이트 · 백업</a><a href="#trouble">문제가 생겼을 때</a></div>
  </nav>
 
  <main>
@@ -320,7 +320,7 @@ table.t td:first-child{font-weight:500;width:30%}
       <li><span>승인 방식 확인: 처음엔 <b>승인하면 바로 반영</b>이 켜져 있음</span></li>
       <li><span>관리 › 학사 일정: 공휴일·재량휴업·시험</span></li>
      </ul>
-     <div class="note">학기 밖 날짜는 저절로 방학으로 보입니다. 겸임처럼 옮기면 안 되는 시간은 관리 › <b>교체 불가 시간</b>에 적어 두면 경고가 나옵니다.</div>
+     <div class="note">방학은 행사에 <b>수업 하지 않음</b>으로 넣으세요(학기 밖 날짜라고 저절로 방학이 되지는 않습니다). 겸임처럼 옮기면 안 되는 시간은 관리 › <b>교체 불가 시간</b>에 적어 두면 경고가 나옵니다.</div>
     </div>
     <div class="pics">
      <div class="check"><b>처음 준비</b><ol><li class="y"><i>✓</i>학교 이름·학기</li><li><i>2</i>시간표 넣기</li><li><i>3</i>선생님 교과</li><li><i>4</i>계정 나눠 주기</li></ol></div>
@@ -403,7 +403,7 @@ table.t td:first-child{font-weight:500;width:30%}
    <header><div class="num">7</div><div><span class="kick">매일</span><h2>교체는 두 번 누르면 끝</h2></div><span class="time">건마다 1분</span></header>
    <div class="body">
     <div>
-     <p><b>시간표</b> 화면에서 <b>바꾸기</b>를 고르고 바꿀 수업을 누르면 옮길 수 있는 칸이 색으로 보입니다. <b>초록</b>은 두 선생님끼리 맞바꾸기, <b>노랑</b>은 세 명 이상 돌아가며 바꾸기입니다.</p>
+     <p><b>시간표</b> 화면에서 <b>바꾸기</b>를 고르고 바꿀 수업을 누르면 옮길 수 있는 칸이 색으로 보입니다. <b>초록</b>은 바로 바꾸기, <b>노랑</b>은 여러 번 바꾸기입니다. 노랑 칸을 누르면 이어서 옮길 수업을 알려 주고, <b>시간표 추천</b>으로 함께 옮길 방법을 목록으로 볼 수도 있습니다.</p>
      <ul class="todo">
       <li><span><b>선생님 신청</b>: 오늘 화면 줄에서 바로 승인 · 돌려보내기</span></li>
       <li><span><b>병가·출장</b>: 관리 › 복무에 적으면 걸린 수업이 진한 분홍 → 대강 넣기</span></li>
@@ -416,7 +416,7 @@ table.t td:first-child{font-weight:500;width:30%}
      <div class="demo" id="demo">
       <div class="head"><b id="cap">1. 바꿀 수업을 누릅니다</b><span class="sub">움직이는 예시 · 김하늘 선생님</span></div>
       <div style="position:relative"><div class="tt" id="tt"></div><svg class="cursor" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9-7.5 2L9 21z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>
-      <div class="legend"><span class="lg">맞바꾸기</span><span class="ly">돌아가며</span><span class="lp">대강 필요</span></div>
+      <div class="legend"><span class="lg">바로 바꾸기</span><span class="ly">여러 번 바꾸기</span><span class="lp">대강 필요</span></div>
       <div class="foot"><button class="btn" id="again" type="button">처음부터</button><button class="btn on" id="confirm" type="button" disabled>확정</button></div>
      </div>
     </div>
@@ -474,10 +474,24 @@ table.t td:first-child{font-weight:500;width:30%}
    </table></div>
   </section>
 
+  <section class="apxsec" id="term">
+   <span class="k">부록 2</span><h2>새 학기 · 새 학년으로 넘어갈 때</h2>
+   <p style="margin-top:10px">1학기와 2학기 시간표가 다르면 학기마다 한 번 합니다. 새 학년도 같습니다. <b>새 학기가 시작되기 전</b>(방학 중)에 하세요. 오늘보다 앞 날짜부터는 바꿀 수 없습니다.</p>
+   <div class="scroll"><table class="t">
+    <tr><th>순서</th><th>할 일</th></tr>
+    <tr><td>1</td><td>관리 › <b>시간표 양식 가져오기</b>에서 새 시간표를 올려 확인하고, <b>[새 학기 첫날]부터 바꾸기</b>를 골라 반영합니다. 그 전 날까지는 지난 시간표, 그 날부터 새 시간표가 됩니다. <b>처음부터 통째로 바꾸기는 고르지 마세요</b>(지난 학기까지 새 시간표로 보입니다).</td></tr>
+    <tr><td>2</td><td>학기 시작이 그 날로 저절로 바뀌고 학기 끝은 비워집니다. 관리 › <b>학교 설정</b>에서 학기 끝을 적습니다(학기 날짜를 먼저 고쳐 두었다면 그대로 둡니다).</td></tr>
+    <tr><td>3</td><td><b>행사</b>에 방학(지난 학기 끝 다음 날 ~ 새 학기 첫날 전날)을 <b>수업 하지 않음</b>으로 넣습니다. 넣지 않으면 방학에도 지난 시간표가 보입니다.</td></tr>
+    <tr><td>4</td><td>새로 온 선생님은 <b>교사 · 계정</b>에서 교과를 적고 계정을 만들고, 떠난 선생님은 <b>재직</b> 체크를 끕니다(지난 기록은 이름 그대로 남음). 겸임 등 <b>교체 불가 시간</b>이 새 학기에도 맞는지 봅니다.</td></tr>
+    <tr><td>5</td><td>새 학기 첫날 뒤로 미리 넣어 둔 교체는 새 시간표와 맞지 않으면 없어지고 관련 선생님께 알림이 갑니다. <b>기록</b>에서 확인합니다.</td></tr>
+   </table></div>
+   <div class="note">지난 학기·학년의 교체·복무 기록은 지우지 않고 계속 남습니다. 기록 화면의 결재용 내려받기는 기본 기간이 지금 학기라, 지난 기록은 기간을 바꿔서 받습니다.</div>
+  </section>
+
   <section class="apxsec" id="care">
-   <span class="k">부록 2</span><h2>업데이트와 백업</h2>
+   <span class="k">부록 3</span><h2>업데이트와 백업</h2>
    <div class="cards">
-    <div class="card"><span class="tag">바꿀랑 업데이트</span><h3>새 버전 받기</h3><p>바탕화면 아이콘 더블클릭. 먼저 백업하고, 새 버전이 안 열리면 옛 버전으로 저절로 되돌립니다. 자료는 건드리지 않습니다.</p></div>
+    <div class="card"><span class="tag">바꿀랑 업데이트</span><h3>새 버전 받기</h3><p>바탕화면 아이콘 더블클릭. 바꾸기 직전에 백업하고, 새 버전이 안 열리면 옛 버전으로 저절로 되돌립니다. 백업이 안 되면 아무것도 바꾸지 않습니다.</p></div>
     <div class="card"><span class="tag">백업</span><h3>9시~19시 매시 자동</h3><p><code>C:\BaggulrangData\backups</code>에 쌓입니다. 관리 화면 맨 아래 <b>USB 백업</b>에서 USB를 한 번 골라 두면 꽂을 때마다 복사합니다(일주일에 한 번은 꽂기).</p></div>
     <div class="card"><span class="tag">되살리기</span><h3>업데이트 뒤 이상하면</h3><p>프로젝트 폴더에서 <code>scripts\restore.ps1</code> 실행 → 가장 최근 백업으로.</p></div>
     <div class="card"><span class="tag">학교 밖 보기</span><h3>PC가 꺼져도 휴대폰으로</h3><p>관리 › 학교 설정 › 학교 밖 보기. 실명·복무를 뺀 사본을 학교 GitHub 조직에 올립니다. 열쇠는 이 PC에만 저장. 설정은 <a href="#s8">8번 정거장(선택)</a>.</p></div>
@@ -486,7 +500,7 @@ table.t td:first-child{font-weight:500;width:30%}
   </section>
 
   <section class="apxsec" id="trouble">
-   <span class="k">부록 3</span><h2>문제가 생겼을 때</h2>
+   <span class="k">부록 4</span><h2>문제가 생겼을 때</h2>
    <div class="scroll"><table class="t">
     <tr><th>증상</th><th>확인할 것</th></tr>
     <tr><td>아무 화면도 안 열림</td><td>교무실 PC가 켜져 있는지. <code>scripts\restart-server.ps1</code>로 서버 다시 켜기. 기록은 <code>C:\BaggulrangData\logs</code></td></tr>
@@ -496,7 +510,7 @@ table.t td:first-child{font-weight:500;width:30%}
     <tr><td>관리자 비밀번호를 잊음</td><td>프로젝트 폴더 PowerShell에서 <code>$env:DB_FILE="C:\BaggulrangData\baggulrang.db"; node runtime\scripts\setup.cjs admin 새비밀번호</code></td></tr>
     <tr><td>선생님 휴직·전출</td><td>교사 · 계정 '수업 넘기기' 후 재직 체크 끄기. 지난 기록은 원래 이름으로 남음</td></tr>
    </table></div>
-   <p class="end">휴대폰으로 로그인해 쓰기(앱 설치·알림)는 HTTPS 주소가 필요해 교내 PC로 먼저 써 본 뒤 정보부와 상의해 켭니다. 화면 그림은 예시이고 이름은 지어낸 것입니다. 바꿀랑 · 관리자용 설명서 · <a href="https://forms.gle/wweJmB8y38NeY2dt6" target="_blank" rel="noopener">의견 보내기 ↗</a></p>
+   <p class="end">바꿀랑은 학교 PC에서만 씁니다(휴대폰·태블릿에서는 로그인할 수 없고, 학교 밖 보기 주소로 시간표를 봅니다). 화면 그림은 예시이고 이름은 지어낸 것입니다. 바꿀랑 · 관리자용 설명서 · <a href="https://forms.gle/wweJmB8y38NeY2dt6" target="_blank" rel="noopener">의견 보내기 ↗</a></p>
   </section>
  </main>
 </div>

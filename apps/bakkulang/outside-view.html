@@ -11,7 +11,7 @@
 
 /* IDEA 따라 하며 체크하는 설치 수첩: 왼쪽 세로 노선(지금 읽는 곳·끝낸 곳), 오른쪽 정거장 한 장씩
    COLOUR 종이 #f2f2ee, 먹 #111, 신호 주황 #ff6a3d, 교체 칸 초록·노랑(앱과 같은 뜻)
-   TYPE Guide Sans(IBM Plex Sans KR 줄인 것, fonts/) 700/400, 명령·주소만 Mono */
+   TYPE IBM Plex Sans KR(fonts/ 에 줄여 넣은 Guide Sans) 700/400, 명령·주소만 Mono */
 :root{color-scheme:light dark;--bg:light-dark(#f2f2ee,#161614);--card:light-dark(#fff,#1f1f1c);--ink:light-dark(#111,#ececE6);--muted:light-dark(#55554f,#a8a8a0);--line:light-dark(#d4d4cc,#3a3a35);--sig:#ff6a3d;--sigsoft:light-dark(#fff4ef,#3a2118);--green:light-dark(#bbf7d0,#1f5135);--yellow:light-dark(#fef08a,#5a4d12);--pink:light-dark(#ffd6e0,#5a2232)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -252,7 +252,7 @@ table.t td:first-child{font-weight:500;width:30%}
 .tips div{border:2px solid var(--ink);background:var(--card);padding:8px 12px}
 .tips b{display:block}
 @media(max-width:700px){.flow3{grid-template-columns:minmax(0,1fr)}.flow3 .ar{transform:rotate(90deg)}.vis{grid-template-columns:minmax(0,1fr)}.gh .row{grid-template-columns:26px minmax(0,1fr)}.gh .row .val,.gh .row .perm{grid-column:2}}
-/* 홈페이지 덧붙임 */
+/* 앱 안 덧붙임 */
 .back{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:14px}
 .back:hover{color:var(--ink);text-decoration:underline}
 .who{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;background:var(--sig);color:#111;padding:2px 10px;margin-bottom:10px}
@@ -266,6 +266,7 @@ table.t td:first-child{font-weight:500;width:30%}
 <header class="top"><div class="in">
  <div>
   <a class="back" href="admin.html#s8">← 관리자 설치 수첩 8번으로</a><br>
+  <span class="who">관리자용</span>
   <span class="who">관리자용</span>
   <h1>학교 밖 보기 세팅 수첩<br>휴대폰으로 시간표 보기</h1>
   <p class="lead">학교 PC가 꺼져 있어도 선생님들이 휴대폰으로 시간표를 보는 주소를 만듭니다. 정거장을 하나씩 따라 하고 <b>끝냈어요</b>를 누르세요.</p>
