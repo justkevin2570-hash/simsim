@@ -12,7 +12,7 @@
 
 - `index.html`: 메인. 펼침 카드 메뉴
   - 수학: 수행평가(`Math/assessment.html`), 서·논술형 문항(`Math/essay.html`)
-  - 개발 앱: 서서니 노트(Windows, 다운로드, 이름을 누르면 `apps/ssnnote.html` 소개 페이지), Symmetry Rush(Android, 출시 예정, 이름을 누르면 `apps/symmetry-rush.html` 소개 페이지), 국보 찾아 삼만리(Android, 출시 예정, 이름을 누르면 `apps/gukbo.html` 소개 페이지), 바꿀랑(베타 버전)(학교 시간표 관리 앱, Windows, 다운로드, 이름을 누르면 `apps/bakkulang.html` 소개 페이지). 새 앱은 Symmetry Rush처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
+  - 개발 앱: 서서니 노트(Windows, 다운로드, 이름을 누르면 `apps/ssnnote.html` 소개 페이지), Symmetry Rush(Android, 출시됨: "Google Play" 버튼(`.get-play`, 휴대폰에서도 그대로), 이름을 누르면 `apps/symmetry-rush.html` 소개 페이지), 국보 찾아 삼만리(Android, 출시 예정, 이름을 누르면 `apps/gukbo.html` 소개 페이지), 바꿀랑(베타 버전)(학교 시간표 관리 앱, Windows, 다운로드, 이름을 누르면 `apps/bakkulang.html` 소개 페이지). 새 앱은 국보 찾아 삼만리처럼 이름·설명·기기 배지·"출시 예정" 버튼으로 추가
   - 동료교사 사이트: 펼치면 Foreducator 한 줄(이름, 한 줄 소개, 열기 버튼)이 보임
 - `style.css`: 모든 페이지가 같이 쓰는 공통 스타일
 - `Math/select.html`, `Math/고등학교 수학/…`: 수업 자료 페이지. 현재 메인 메뉴에서는 연결하지 않음
@@ -64,6 +64,8 @@
   - 사이트 구조나 메뉴 구성을 크게 바꿀 때
 
 ## 링크
+
+- Symmetry Rush 구글 플레이: `https://play.google.com/store/apps/details?id=com.symmetryrush.game` (메인과 소개 페이지 두 곳)
 
 - 바꿀랑(베타 버전) 다운로드: `https://github.com/justkevin2570-hash/baggulrang/releases/latest/download/baggulrang.zip`
   - 항상 최신 릴리스를 받습니다. 새 릴리스에도 파일 이름이 `baggulrang.zip`이어야 합니다.
