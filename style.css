@@ -149,6 +149,8 @@ a.get:hover { transform: translateY(-1px); }
 .get-dl.is-static, .get-dl.is-static:hover { background: var(--sage-strong); cursor: default; }  /* 휴대폰의 'PC 전용': 모양은 같고 누를 수 없음 */
 .get-play { background: var(--sage-strong); color: #fff; border: 1px solid transparent; }  /* 구글 플레이: 받기와 같은 모양, 휴대폰에서도 그대로 */
 .get-play:hover { background: #5a6d53; }
+.get-stack { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; }  /* Google 아래 Play를 가운데로 */
+.get.get-play:has(.get-stack) { padding-top: 3px; padding-bottom: 3px; }
 .get-soon { color: var(--ink-faint); border: 1px dashed #d9ccbd; cursor: default; }
 
 /* ── 일반 목록 (하위 페이지) ── */
