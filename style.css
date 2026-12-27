@@ -119,8 +119,8 @@ main { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap
 a.sub-item:hover { transform: translateX(3px); background: var(--accent-soft); }
 .app a.sub-item:hover { background: var(--sage-soft); }
 .sub-item small { color: var(--ink-soft); font-size: .8rem; }
-.sub-item.disabled { color: var(--ink-faint); background: transparent; border: 1px dashed #e2d6c8; }
-.sub-item.disabled small { color: var(--ink-faint); }
+.sub-item.disabled { color: var(--ink-soft); background: transparent; border: 1px dashed #e2d6c8; }
+.sub-item.disabled small { color: var(--ink-soft); }
 
 /* ── 개발 앱: 이름 | 설명 + 기기 배지 | 버튼 ── */
 .app .sub-list { padding-left: 22px; }
@@ -163,9 +163,10 @@ a.get:hover { transform: translateY(-1px); }
 }
 a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 .list-item small { color: var(--ink-soft); font-size: .85rem; }
-.list-item .num { color: var(--accent); font-family: var(--serif); margin-right: 10px; }
-.list-item.disabled { background: transparent; border-style: dashed; color: var(--ink-faint); }
-.list-item.disabled small { color: var(--ink-faint); }
+.list-item .num { color: var(--accent-strong); font-family: var(--serif); margin-right: 10px; }
+.list-item.disabled { background: transparent; border-style: dashed; color: var(--ink-soft); }
+.list-item.disabled small { color: var(--ink-soft); }
+.list-item.disabled .num { color: inherit; }  /* 준비 중 줄은 번호도 보조 글씨 색 */
 
 /* 펼침 목록 (단원 → 소단원) */
 .group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
@@ -189,7 +190,7 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
   padding: 24px 24px 20px;
 }
 .peer-top { display: flex; align-items: center; gap: 16px; }
-.peer-top .icon { background: var(--accent-soft); color: var(--accent); }
+.peer-top .icon { background: var(--accent-soft); color: var(--accent-strong); }
 .peer-name { font-size: 1.2rem; font-weight: 700; }
 .peer-one { color: var(--ink-soft); font-size: .92rem; margin-top: 2px; }
 .peer-open { margin-left: auto; white-space: nowrap; flex: none; }
@@ -221,7 +222,7 @@ a.list-item:hover { box-shadow: var(--shadow); transform: translateX(3px); }
 /* 작은 안내 칸 */
 .note {
   text-align: center; padding: 22px; border-radius: 16px;
-  border: 1px dashed #e2d6c8; color: var(--ink-faint); font-size: .9rem;
+  border: 1px dashed #e2d6c8; color: var(--ink-soft); font-size: .9rem;
 }
 
 .btn {
