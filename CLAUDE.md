@@ -52,6 +52,13 @@
 - 접근성, 터치 크기, 대비 같은 점검에 참고합니다. **색·폰트·전체 분위기는 이 문서의 디자인 원칙이 항상 우선**이고, 스킬이 추천하는 스타일로 사이트를 바꾸려면 먼저 사용자에게 물어봅니다.
 - `.claude/` 폴더는 `.vercelignore`로 사이트 배포에서 빠집니다.
 
+## 디자인 스킬 (impeccable)
+
+- `.claude/skills/impeccable/`(스킬)과 `.claude/agents/impeccable-*.md`(도우미)에 디자인 점검·다듬기 스킬이 들어 있습니다. (출처: pbakaus/impeccable, Apache-2.0 라이선스, `LICENSE` 함께 둠)
+- `/impeccable audit`, `/impeccable critique`, `/impeccable polish`처럼 불러 씁니다. 엔진은 처음 쓸 때 저장소 밖(`~/.impeccable/`)에 내려받습니다.
+- 편집할 때마다 자동으로 검사하는 훅은 설치하지 않았습니다. 필요하면 `.claude/skills/impeccable/scripts/impeccable detect --changed`로 직접 검사합니다.
+- ui-ux-pro-max와 마찬가지로 **이 문서의 디자인 원칙(색·폰트·따뜻한 분위기)이 항상 우선**입니다. 스킬이 사이트를 새로 디자인(redesign)하자고 해도 먼저 사용자에게 계획과 시안을 보여주고 확인을 받습니다.
+
 ## 작업 흐름
 
 - 사용자와는 한국어로, 어려운 용어 없이 쉽게 이야기합니다.
