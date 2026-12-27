@@ -55,6 +55,7 @@
 - `.claude/skills/impeccable/`(스킬)과 `.claude/agents/impeccable-*.md`(도우미)에 디자인 점검·다듬기 스킬이 들어 있습니다. (출처: pbakaus/impeccable, Apache-2.0 라이선스, `LICENSE` 함께 둠)
 - `/impeccable audit`, `/impeccable critique`, `/impeccable polish`처럼 불러 씁니다. 엔진은 처음 쓸 때 저장소 밖(`~/.impeccable/`)에 내려받습니다.
 - 편집할 때마다 자동으로 검사하는 훅은 설치하지 않았습니다. 필요하면 `.claude/skills/impeccable/scripts/impeccable detect --changed`로 직접 검사합니다.
+- `PRODUCT.md`: impeccable이 읽는 사이트 소개(누가 쓰는지, 목표, 지킬 조건). `/impeccable init`으로 만듦. 배포에서는 빠짐
 - ui-ux-pro-max와 마찬가지로 **이 문서의 디자인 원칙(색·폰트·따뜻한 분위기)이 항상 우선**입니다. 스킬이 사이트를 새로 디자인(redesign)하자고 해도 먼저 사용자에게 계획과 시안을 보여주고 확인을 받습니다.
 
 ## 작업 흐름
